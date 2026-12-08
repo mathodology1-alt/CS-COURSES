@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#04363A">
+<title>Chapter 1: Managing and the Manager&#x27;s Job | MforMathodology</title>
+<meta name="description" content="Kahani Suno style management course for CS undergraduate students (GE-192).">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&family=JetBrains+Mono:wght@500;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-mode="story" data-chapter="1">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap hdr">
+<a class="brand" href="index.html"><span class="mark" aria-hidden="true">M</span><span><b>MforMathodology</b><small>Kahani Suno · Management</small></span></a>
+<nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="index.html#chapters">Chapters</a><a href="chapter-1.html" aria-current="page">Ch 1</a><a href="chapter-2.html">Ch 2</a><a href="index.html#about">Course info</a><button type="button" id="modebtn" class="modebtn" aria-pressed="false" title="Story mode shows the full Kahani; Exam mode keeps only concise English notes">STORY MODE</button></nav>
+<button type="button" class="menubtn" aria-expanded="false" aria-label="Menu">Menu</button>
+</div><div class="scrollbar" aria-hidden="true"></div></header>
+<main id="main">
+<section class="hero"><div class="wrap">
+<div class="crumbs"><a href="index.html">Home</a> / Chapter 1</div>
+<div class="hero-grid">
+  <div>
+    <span class="tag">Chapter 1 of 8 · about 50 minutes</span>
+    <span class="scribble">Kaam karna aur kaam karwana</span>
+    <h1>Managing and the Manager's Job</h1>
+    <p class="lead">Aliya ne akeli ek app bana li thi. Phir tin doston ko saath liya aur sab kuch bikhar gaya. Is chapter mein hum dekhenge ke <b>management</b> kya hai, manager kitne tarah ke hote hain, aur ek manager ka din asal mein kaisa guzarta hai.</p>
+    <p style="margin:0"><span class="chip">CLO1</span> <span class="chip">CLO2</span> <span class="chip">CLO3</span> <span class="chip">C2 · Understand</span></p>
+  </div>
+  <div class="hero-card">
+    <h3>By the end you can</h3>
+    <ul>
+      <li>Define management and separate efficiency from effectiveness</li>
+      <li>Explain planning, organizing, leading and controlling</li>
+      <li>Distinguish top, middle and first-line managers</li>
+      <li>Describe Mintzberg's ten roles and Katz's skills</li>
+      <li>Explain why managerial work is fast, varied and fragmented</li>
+    </ul>
+  </div>
+</div>
+</div></section>
+<div class="wrap chapter"><aside class="toc" aria-label="In this chapter"><h4>In this chapter</h4><a href="#story">1. Kahani: sab coder, koi manager nahi</a><a href="#what">2. Management kya hai?</a><a href="#process">3. Management process (POLC)</a><a href="#kinds">4. Kinds of managers</a><a href="#roles">5. Managerial roles (Mintzberg)</a><a href="#skills">6. Managerial skills</a><a href="#nature">7. Nature of managerial work</a><a href="#recap">8. Recap and quiz</a></aside><div class="main">
+<section id="story" data-toc="1. Kahani: sab coder, koi manager nahi">
+  <h2><span class="n">KAHANI SUNO</span>Sab coder, koi manager nahi</h2>
+  <div class="story">
+    <span class="ribbon">Kahani Suno</span>
+    <span class="scene">Scene 1 · Lahore · hostel ka kamra · raat ke 2 baje</span>
+    <p>Teen khali chai ke cup, ek laptop par chalta hua terminal, aur <span class="who">Aliya</span> ki surkh aankhein. Final-year CS ki is student ne akeli <b>RahNuma</b> ka pehla version bana liya tha: campus se campus carpool dhoondhne wali app. Demo mein 20 dost use karte hain, sab kehte hain, <q>Wah, kya cheez hai!</q></p>
+    <p>Phir Aliya teen doston ko saath le leti hai: <span class="who">Hamza</span> (backend), <span class="who">Sana</span> (UI/UX) aur <span class="who">Bilal</span> (testing). Pehla hafta kamaal ka guzarta hai. Doosre hafte tak masle shuru. Hamza aur Aliya, dono ne login module likh diya. Sana ne design badal diya, kisi ko bataya nahi. Bilal ne 40 bugs dhoond liye, magar kisi ko pata nahi pehle kaunsa theek karna hai.</p>
+    <p>Investors ke saamne demo wale din RahNuma crash ho jati hai. Aliya sar pakar ke baith jati hai: <q>Hum sab itne ache coders hain. Phir bhi kyun fail hue?</q></p>
+    <p><span class="who">Qasim sahab</span>, jo 10 saal software industry mein guzaar chuke hain, chai ka cup rakhte hue muskurate hain. <q>Beta, tum sab coder ho, ache coder. Magar company sirf code se nahi chalti. Tumhein management chahiye.</q></p>
+    <p>Aliya chir kar kehti hai, <q>Sir, manager to wo hota hai jo meetings karta hai aur khud kaam nahi karta!</q></p>
+    <p>Qasim sahab hans parte hain. <q>Bilkul ghalat. Manager wo hota hai jis ki kamyabi doosron ke kaam se banti hai.</q> Aliya kuch der khamosh rehti hai. Phir dheere se poochti hai: <q>To phir management hoti kya hai?</q></p>
+  </div>
+  <div class="think"><span class="lab">Pause and Think</span><p style="margin:.2rem 0 .5rem">Aliya ki jagah aap hote to demo crash ke baad sab se pehle kaunse 3 kaam karte? Likhein, phir answer dekhein.</p><button type="button" class="btn sm line reveal" aria-expanded="false">Show answer</button>
+    <div class="ans"><p>Koi ek sahi jawab nahi, lekin acha jawab in sawalon se guzarta hai: (1) <b>Goal</b> kya hai, yaani agle demo tak kya hona chahiye? (2) <b>Kaam ki taqseem</b>: kaun kya karega aur kaun faisla karega? (3) <b>Rabta aur nigrani</b>: roz kaise pata chalega ke kaam sahi chal raha hai? Yeh teen sawal hi aage ke chapter ki bunyad hain: planning, organizing, leading aur controlling.</p></div></div>
+</section>
+
+<section id="what" data-toc="2. Management kya hai?">
+  <h2><span class="n">1.1 · THE IDEA</span>Management kya hai?</h2>
+  <p>Qasim sahab ne whiteboard par ek jumla likha aur Aliya se kaha ke isay pehle apni zubaan mein samjhao. Aliya ne likha: <b>"Maujood chizon se, kam zaya karte hue, sahi maqsad tak pohanchna."</b> Qasim sahab ne sir hilaya. <q>Ab isay textbook ki zubaan mein likhte hain.</q></p>
+  <div class="eng"><span class="lab">English · exam note</span>
+    <p><b>Management</b> is the process of <b>planning, organizing, leading and controlling</b> an organization's resources to achieve its goals <b>efficiently and effectively</b>. A <b>manager</b> is someone whose job involves these activities.</p></div>
+  <h3>Resources: management kis cheez ko manage karti hai?</h3>
+  <p>Manager sirf <b>logon</b> ko nahi, chaar qisam ke resources ko sambhalta hai. RahNuma mein yeh kuch aisa dikhta hai:</p>
+  <div class="tbl"><table class="terms"><thead><tr><th>Resource</th><th>Matlab</th><th>RahNuma mein</th></tr></thead><tbody>
+    <tr><td>Human</td><td>Managers aur workers ki mehnat, hunar, tajurba</td><td>Hamza, Sana, Bilal aur Aliya ka waqt aur skills</td></tr>
+    <tr><td>Financial</td><td>Paisa: funding, budget, revenue</td><td>Investors ka paisa, cloud ka bill</td></tr>
+    <tr><td>Physical</td><td>Saaman, jagah, equipment</td><td>Laptops, servers, hostel ka kamra</td></tr>
+    <tr><td>Information</td><td>Data jis se faisle hote hain</td><td>User reviews, ride data, crash reports</td></tr>
+  </tbody></table></div>
+  <div class="eg"><span class="lab">Chhoti Misaal</span><p>Aliya ne dekha ke RahNuma ka server sirf raat ko busy rehta hai. Usne <b>physical resource</b> (server) ko din mein band kar ke paisa bachaya aur wo paisa <b>human resource</b> (aik part-time tester) par laga diya. Kam zaya, behtar nateeja: yehi management hai.</p></div>
+
+  <h3>Efficiency aur Effectiveness: do alag sawal</h3>
+  <p>Qasim sahab ne do teams ka scoreboard dikhaya. Team A ne mahine mein <b>12 features</b> release kiye, Team B ne sirf <b>6</b>. Aliya bola, <q>Team A to superstar hai!</q> Qasim sahab ne poocha, <q>Users ne kaunse features maange the?</q> Team A ke sirf 4 features users ke maange hue the. Team B ke saare 6.</p>
+  <div class="eng"><span class="lab">English · exam note</span>
+    <p><b>Efficiency</b> = using resources wisely to get the most output (<em>doing things right</em>). <b>Effectiveness</b> = achieving the right goals (<em>doing the right things</em>). The phrase is commonly attributed to Peter Drucker. A good manager needs both.</p>
+    <span class="formula">Efficiency = Output / Input &nbsp;&nbsp; Effectiveness = Goal achieved / Goal planned</span></div>
+  <div class="tbl"><table class="cmp" style="min-width:560px"><thead><tr><th></th><th>Effective (sahi maqsad)</th><th>Not effective</th></tr></thead><tbody>
+    <tr><td>Efficient (kam zaya)</td><td><b>Ideal.</b> Users ka maanga hua feature, kam waqt mein.</td><td><b>Tez par ghalat rukh.</b> Dark mode 3 din mein bana di, magar users ko safety feature chahiye tha.</td></tr>
+    <tr><td>Not efficient</td><td><b>Sahi maqsad, zyada zaya.</b> Safety feature bana, magar 3 ke bajaye 8 mahine lage.</td><td><b>Dono se door.</b> Ghalat feature, aur zyada waqt.</td></tr>
+  </tbody></table></div>
+
+  <div class="widget" id="effcalc">
+    <span class="wt">Try it · Efficiency vs Effectiveness</span>
+    <h3>Dono teams ka hisaab khud nikalein</h3>
+    <p class="small" style="margin-top:0">Goal: users ke maange hue features ka target. Numbers badal kar dekhein ke kaun efficient hai aur kaun effective.</p>
+    <div class="grid g3" style="margin-bottom:.4rem">
+      <div class="field"><label for="goal">Goal: requested features planned</label><input id="goal" type="number" min="1" value="10"></div>
+      <div class="field"><label for="ah">Team A: person-hours</label><input id="ah" type="number" min="1" value="100"></div>
+      <div class="field"><label for="bh">Team B: person-hours</label><input id="bh" type="number" min="1" value="150"></div>
+      <div class="field"><label for="ad">Team A: features shipped</label><input id="ad" type="number" min="0" value="12"></div>
+      <div class="field"><label for="ar">Team A: of those, requested</label><input id="ar" type="number" min="0" value="4"></div>
+      <div class="field"><label for="bd">Team B: features shipped</label><input id="bd" type="number" min="0" value="6"></div>
+      <div class="field"><label for="br">Team B: of those, requested</label><input id="br" type="number" min="0" value="6"></div>
+    </div>
+    <div class="out" id="effout" aria-live="polite"></div>
+  </div>
+
+  <div class="remember"><b class="lab">Yaad rakho</b><ul><li>Management = <b>P</b>lan, <b>O</b>rganize, <b>L</b>ead, <b>C</b>ontrol, resources ke saath, goals ke liye.</li><li>Efficiency = <b>kaam sahi tareeqe se</b>. Effectiveness = <b>sahi kaam</b>.</li><li>Manager ki kamyabi doosron ke kaam se banti hai.</li></ul></div>
+</section>
+
+<section id="process" data-toc="3. Management process (POLC)">
+  <h2><span class="n">1.2 · THE MANAGEMENT PROCESS</span>Char kaam jo har manager karta hai</h2>
+  <div class="story">
+    <span class="ribbon">Kahani Suno</span>
+    <span class="scene">Scene 2 · agli subah · whiteboard</span>
+    <p>Qasim sahab ne whiteboard par chaar lafz likhe: <b>Plan, Organize, Lead, Control</b>. <q>Yeh chaar kaam har manager karta hai. Chahe wo kisi bari company ka CEO ho, ya tumhari 4-bando ki team ka lead.</q></p>
+    <p>Aliya ne pen utha kar apni subah ka hisaab likha. Sab se pehle uske zehn mein sawal aaya: <q>Hum is mahine kahan pohanchna chahte hain?</q> Phir: <q>Kaun kya karega?</q> Phir: <q>Team ka morale kaise bachayen?</q> Aur aakhir: <q>Hum sach mein theek chal rahe hain, ya sirf lagta hai?</q></p>
+    <p>Qasim sahab bole: <q>Dekho, tumne chaaron kaam bina naam ke kar liye. Ab bas naam yaad kar lo.</q></p>
+  </div>
+  <div class="eng"><span class="lab">English · exam note</span>
+    <p>The four classic <b>management functions</b>: <b>Planning</b> (setting goals and deciding how to achieve them), <b>Organizing</b> (arranging people and tasks), <b>Leading</b> (motivating and guiding people), <b>Controlling</b> (monitoring performance and correcting deviations). Henri Fayol, an early-1900s French mining engineer and manager, described managerial functions; modern textbooks usually condense them to these four. They overlap and repeat as a continuous cycle.</p></div>
+
+  <div class="widget" data-tabs>
+    <span class="wt">Explore · POLC cycle</span>
+    <h3>Har function ko RahNuma ki nazar se dekhein</h3>
+    <div class="tabs" role="tablist" aria-label="Management functions">
+      <button type="button" role="tab" data-tab="p">Planning</button><button type="button" role="tab" data-tab="o">Organizing</button><button type="button" role="tab" data-tab="l">Leading</button><button type="button" role="tab" data-tab="c">Controlling</button>
+    </div>
+    <div class="panel" role="tabpanel" data-panel="p"><p><b>Planning: kahan jana hai aur kaise.</b> Goal tay karna aur wahan pohanchne ke raaste chun'na.</p><p><b>RahNuma:</b> <em>"Agle 2 hafton mein login, ride search aur payment bana kar demo dena hai. Dark mode abhi nahi."</em></p><p class="small" style="margin:0">CS tools: product roadmap, sprint planning, user stories, OKRs.</p></div>
+    <div class="panel" role="tabpanel" data-panel="o" hidden><p><b>Organizing: kaam aur logon ka dhancha.</b> Roles, reporting aur resources tay karna.</p><p><b>RahNuma:</b> <em>"Hamza backend, Sana screens, Bilal testing. Pull request Aliya approve karegi."</em></p><p class="small" style="margin:0">CS tools: org chart, team ownership of modules, branching rules, RACI chart.</p></div>
+    <div class="panel" role="tabpanel" data-panel="l" hidden><p><b>Leading: logon ko saath le kar chalna.</b> Motivation, communication aur rehnumai.</p><p><b>RahNuma:</b> <em>Demo crash ke baad Aliya blame nahi karti. Wo kehti hai: "Hum ne seekha, ab kal subah 10 baje fix karte hain."</em></p><p class="small" style="margin:0">CS tools: daily stand-up, one-to-one meetings, feedback in code review.</p></div>
+    <div class="panel" role="tabpanel" data-panel="c" hidden><p><b>Controlling: nateeja napna aur sudharna.</b> Actual ko plan se milana.</p><p><b>RahNuma:</b> <em>Crash rate dashboard par 5% se zyada ho to release rollback.</em></p><p class="small" style="margin:0">CS tools: CI tests, monitoring dashboards, burn-down chart, KPIs.</p></div>
+  </div>
+
+  <div class="widget"><span class="wt">Game · kaunsa function?</span><h3>Aliya ke 8 kaam: P, O, L ya C?</h3><div id="polcGame" class="mini"></div></div>
+
+  <div class="eg"><span class="lab">Chhoti Misaal</span><p><b>Hackathon team:</b> 24 ghante hain. Aap goal tay karte hain (<b>plan</b>), kaam baant'te hain (<b>organize</b>), neend ke bawajood team ko chalate hain (<b>lead</b>), aur har 4 ghante baad dekhte hain ke milestone pura hua ya nahi (<b>control</b>). Aap ne POLC ek raat mein chala liya.</p></div>
+  <div class="think"><span class="lab">Pause and Think</span><p style="margin:.2rem 0 .5rem">Kya aik manager din mein sirf aik function karta hai?</p><button type="button" class="btn sm line reveal" aria-expanded="false">Show answer</button>
+    <div class="ans"><p>Nahi. Functions <b>aapas mein jure aur dohrate</b> hain. Aik hi meeting mein aap plan bhi dekhte hain (planning), kisi ko kaam dete hain (organizing), motivate karte hain (leading) aur progress check karte hain (controlling). Farq sirf yeh hai ke aap kis waqt kis par zyada waqt lagate hain.</p></div></div>
+</section>
+
+<section id="kinds" data-toc="4. Kinds of managers">
+  <h2><span class="n">1.3 · KINDS OF MANAGERS</span>Har manager aik jaisa nahi hota</h2>
+  <div class="story">
+    <span class="ribbon">Kahani Suno</span>
+    <span class="scene">Scene 3 · RahNuma 3 mahine baad</span>
+    <p>RahNuma ki team ab 4 se 14 ho gayi hai. Do shehron mein launch ki baat chal rahi hai. Aliya ko samajh aaya ke ab uski ek jagah kaafi nahi. Jab team 4 thi, wo <b>akeli CEO, project manager aur team lead</b> thi. Ab usay logon ki aik <b>tier</b> chahiye: koi roz ka kaam dekhe, koi teams ke beech rabta rakhe, aur koi bari tasveer dekhe.</p>
+    <p>Qasim sahab ne kaha: <q>Tumhari company ab management ki teen satehon par khari ho rahi hai. Chalo, unhein pehchante hain.</q></p>
+  </div>
+  <div class="eng"><span class="lab">English · exam note</span>
+    <p>Managers differ by <b>level</b> (vertical) and by <b>area</b> (horizontal). Levels: <b>top managers</b> (set overall direction), <b>middle managers</b> (implement strategy, coordinate), <b>first-line managers</b> (supervise operating employees). Areas: <b>marketing, financial, operations, human resource, administrative</b> and specialised managers (for example R&amp;D or IT).</p></div>
+
+  <div class="widget">
+    <span class="wt">Explore · management pyramid</span>
+    <h3>Pyramid ke kisi bhi hisse par click karein</h3>
+    <svg class="pyr" viewBox="0 0 560 300" role="group" aria-label="Management pyramid with three levels">
+      <g id="lvTop" role="button" tabindex="0" aria-label="Top managers"><polygon points="280,10 360,100 200,100" fill="#04363A" stroke="#FBF5E8" stroke-width="3"/><text x="280" y="78" text-anchor="middle" fill="#FFC845" font-size="15" font-weight="800">TOP</text></g>
+      <g id="lvMid" role="button" tabindex="0" aria-label="Middle managers"><polygon points="200,100 360,100 445,195 115,195" fill="#086368" stroke="#FBF5E8" stroke-width="3"/><text x="280" y="155" text-anchor="middle" fill="#fff" font-size="18" font-weight="800">MIDDLE</text></g>
+      <g id="lvFirst" role="button" tabindex="0" aria-label="First-line managers"><polygon points="115,195 445,195 530,290 30,290" fill="#FA972C" stroke="#FBF5E8" stroke-width="3"/><text x="280" y="250" text-anchor="middle" fill="#04363A" font-size="19" font-weight="800">FIRST-LINE</text></g>
+    </svg>
+    <div class="panel" id="lvPanel" aria-live="polite"></div>
+  </div>
+
+  <h3>Area ke hisaab se managers</h3>
+  <div class="tbl"><table class="cmp" style="min-width:560px"><thead><tr><th>Area</th><th>Kaam</th><th>Tech company mein</th></tr></thead><tbody>
+    <tr><td>Marketing</td><td>Customers tak pohanchna, brand, sales</td><td>Growth manager, community manager</td></tr>
+    <tr><td>Financial</td><td>Paisa, budget, accounts</td><td>Finance lead, startup ka CFO</td></tr>
+    <tr><td>Operations</td><td>Product ya service bananay ka nizam</td><td>Engineering manager, delivery manager</td></tr>
+    <tr><td>Human resource</td><td>Hiring, training, appraisal</td><td>Talent manager</td></tr>
+    <tr><td>Administrative</td><td>Pure idare ka rabta aur support</td><td>Office/operations manager</td></tr>
+    <tr><td>Specialised</td><td>Khaas shobay</td><td>R&amp;D head, security lead, data lead</td></tr>
+  </tbody></table></div>
+  <div class="eg"><span class="lab">Chhoti Misaal</span><p><b>FYP group:</b> aap group leader hain (<b>first-line</b>). Aap ka supervisor department ke saath coordination karta hai (<b>middle</b>). Department chair poore programme ki direction tay karta hai (<b>top</b>). Ek hi tarah ka kaam, teen alag levels ka nazariya.</p></div>
+  <div class="remember"><b class="lab">Yaad rakho</b><ul><li>Level = <b>kitna ooper</b> (top, middle, first-line). Area = <b>kis shobe mein</b> (marketing, finance, ...).</li><li>Chhoti startup mein aik hi banda kayi levels ek saath nibhata hai.</li></ul></div>
+</section>
+
+<section id="roles" data-toc="5. Managerial roles (Mintzberg)">
+  <h2><span class="n">1.4 · MANAGERIAL ROLES</span>Aik manager ke das chehre</h2>
+  <div class="story">
+    <span class="ribbon">Kahani Suno</span>
+    <span class="scene">Scene 4 · Qasim sahab ki diary</span>
+    <p>Qasim sahab ne Aliya ke ek din ka chhota sa record rakha. Subah <b>9:00</b> stand-up. <b>9:30</b> analytics dekhna. <b>10:30</b> campus transport office se meeting. <b>11:30</b> cloud credits par bargaining. <b>12:30</b> Hamza aur Sana ka jhagra. <b>2:00</b> faisla: payments ko dark mode se pehle rakhna. <b>3:00</b> investors ko update. <b>4:00</b> naya idea: verified-student badge.</p>
+    <p><q>Dekho,</q> Qasim sahab bole, <q>tum ne aaj sirf coding nahi, das alag alag kirdar nibhaye.</q></p>
+  </div>
+  <div class="eng"><span class="lab">English · exam note</span>
+    <p>Henry Mintzberg (1973) observed managers at work and grouped their activity into <b>ten roles</b> in three categories: <b>interpersonal</b>, <b>informational</b> and <b>decisional</b>.</p></div>
+  <div class="tbl"><table class="cmp"><thead><tr><th>Category</th><th>Role</th><th>Matlab</th><th>RahNuma example</th></tr></thead><tbody>
+    <tr><td rowspan="3">Interpersonal</td><td>Figurehead</td><td>Rasmi ya alamati zimmedariyan</td><td>Demo day par company ki taraf se stage par aana</td></tr>
+    <tr><td>Leader</td><td>Team ko staff, motivate aur direct karna</td><td>Stand-up chalana, hiring karna</td></tr>
+    <tr><td>Liaison</td><td>Bahar ke logon se rabta</td><td>Campus transport office se talluq</td></tr>
+    <tr><td rowspan="3">Informational</td><td>Monitor</td><td>Maloomat dhoondhna aur dekhna</td><td>Analytics aur user reviews parhna</td></tr>
+    <tr><td>Disseminator</td><td>Maloomat team tak pohanchana</td><td>Investor feedback team ko batana</td></tr>
+    <tr><td>Spokesperson</td><td>Idare ki taraf se bahar bolna</td><td>Press ya investors ko update</td></tr>
+    <tr><td rowspan="4">Decisional</td><td>Entrepreneur</td><td>Naye mauqe dhoondh kar badlao shuru karna</td><td>Verified-student badge ka idea</td></tr>
+    <tr><td>Disturbance handler</td><td>Achanak masle sambhalna</td><td>Server down ya Hamza-Sana ka jhagra</td></tr>
+    <tr><td>Resource allocator</td><td>Waqt, paisa, logon ki taqseem</td><td>Payments ko dark mode se pehle waqt dena</td></tr>
+    <tr><td>Negotiator</td><td>Bargaining aur samjhauta</td><td>Cloud credits ya partnership ki shartein</td></tr>
+  </tbody></table></div>
+  <div class="widget"><span class="wt">Game · kaunsa role?</span><h3>6 scenarios, 10 roles mein se sahi pehchanein</h3><div id="roleGame" class="mini"></div></div>
+  <div class="eg"><span class="lab">Chhoti Misaal</span><p><b>Code review ke baad:</b> Bilal ne ek security bug dekha (<b>monitor</b>), usay team channel mein share kiya (<b>disseminator</b>), aur Hamza ko aaj hi fix karne ka kaha (<b>resource allocator</b>, kyunke Hamza ka waqt dusre kaam se hata diya).</p></div>
+  <div class="remember"><b class="lab">Yaad rakho</b><ul><li><b>3 categories, 10 roles</b>: interpersonal (3), informational (3), decisional (4).</li><li>Aik hi din mein manager kayi roles badalta rehta hai.</li></ul></div>
+</section>
+
+<section id="skills" data-toc="6. Managerial skills">
+  <h2><span class="n">1.5 · SKILLS</span>Code ka master, manager ka fail?</h2>
+  <div class="story">
+    <span class="ribbon">Kahani Suno</span>
+    <span class="scene">Scene 5 · Hamza ki promotion</span>
+    <p>Aliya ne Hamza ko <b>backend team lead</b> bana diya, kyunke wo sab se tez coder tha. Do mahine baad team pareshan: Hamza khud sab fix kar leta, kisi ko seekhne nahi deta; stand-up mein sirf technical baat; aur jab roadmap par sawal aata to wo kehta, <q>Yeh product ka masla hai.</q></p>
+    <p>Qasim sahab bole: <q>Hamza ki technical skill bemisaal hai. Lekin ab usay doosri skills chahiye. Is ko kehte hain <b>Peter Principle</b>: log aksar us level tak promote hote hain jahan unki skills kam par jati hain.</q></p>
+  </div>
+  <div class="eng"><span class="lab">English · exam note</span>
+    <p>Robert Katz (1955) grouped managerial skills into three kinds: <b>technical</b> (knowledge of the work itself), <b>human / interpersonal</b> (working with and through people) and <b>conceptual</b> (seeing the organization as a whole and how parts fit). Their mix changes with level: technical matters most for first-line managers, conceptual most for top managers, and human skills matter at every level. Textbooks add <b>diagnostic and analytical</b>, <b>communication</b>, <b>decision-making</b> and <b>time-management</b> skills. The <b>Peter Principle</b> (Laurence Peter, 1969) says people tend to be promoted until they reach a level where they are no longer competent.</p></div>
+  <div class="widget">
+    <span class="wt">Explore · skill mix by level</span>
+    <h3>Level chunein, skill ka wazan dekhein</h3>
+    <div class="tabs" role="tablist" data-skilltabs>
+      <button type="button" role="tab" aria-selected="true" data-lv="first">First-line</button><button type="button" role="tab" aria-selected="false" data-lv="mid">Middle</button><button type="button" role="tab" aria-selected="false" data-lv="top">Top</button>
+    </div>
+    <div class="bars" id="skillBars"></div>
+    <p class="small" style="margin:.3rem 0 0">Schematic picture of Katz's idea, not measured data.</p>
+  </div>
+  <div class="eg"><span class="lab">Chhoti Misaal</span><p><b>Technical:</b> Hamza query optimise karta hai. <b>Human:</b> wo junior ko samjha kar fix karwata hai. <b>Conceptual:</b> wo dekhta hai ke is query ka asar poore RahNuma ke scale-up par kya hoga.</p></div>
+  <p class="note">Technical skill tumhara y-intercept hai; seekhne ki raftaar (slope) tumhara future. Manager banne ka matlab slope ko human aur conceptual skills mein lagana hai.</p>
+</section>
+
+<section id="nature" data-toc="7. Nature of managerial work">
+  <h2><span class="n">1.6 · NATURE OF MANAGERIAL WORK</span>Manager ka din: chhote tukron ka khel</h2>
+  <div class="story">
+    <span class="ribbon">Kahani Suno</span>
+    <span class="scene">Scene 6 · budget aur interruptions</span>
+    <p>Aliya ne apni diary dekhi aur hans padi. <q>Maine aaj sirf aik kaam karna tha: budget. Magar 15 baar kisi ne rok diya.</q> Qasim sahab bole: <q>Yeh bug nahi, yeh job ka hissa hai. Isay <b>fragmentation</b> kehte hain.</q></p>
+  </div>
+  <div class="eng"><span class="lab">English · exam note</span>
+    <p>Mintzberg found that managerial work is characterised by <b>brevity</b> (short tasks), <b>variety</b> (many different kinds of problems) and <b>fragmentation</b> (frequent interruptions). Managers rely heavily on <b>verbal communication</b>: meetings, calls and quick conversations. Management is practised in every kind of organization (business, non-profit, student society) and combines <b>science</b> (systematic knowledge) with <b>art</b> (judgment and practice).</p></div>
+  <div class="widget">
+    <span class="wt">Try it · fragmentation maths</span>
+    <h3>Din ke 9 ghante aur kitni rukawatein?</h3>
+    <div class="grid g2">
+      <div class="field"><label for="hrs">Working hours</label><input id="hrs" type="range" min="4" max="12" value="9"><span id="hrsv" class="small"></span></div>
+      <div class="field"><label for="intr">Number of separate activities / interruptions</label><input id="intr" type="range" min="5" max="80" value="45"><span id="intrv" class="small"></span></div>
+    </div>
+    <div class="out" id="fragout" aria-live="polite"></div>
+    <p class="small" style="margin:.4rem 0 0">Illustrative example, not a research statistic. Sirf yeh dikhane ke liye ke jab activities bohat hon to har tukra chhota ho jata hai.</p>
+  </div>
+  <div class="eg"><span class="lab">Chhoti Misaal</span><p><b>Deep work vs manager time:</b> Hamza ko 3 ghante lagatar chahiye hote hain coding ke liye (maker schedule). Aliya ka din 15 minute ke tukron mein kata hota hai (manager schedule). Isi liye Aliya ne team ke liye <b>no-meeting afternoons</b> rakhe: manager apni fragmentation team par mat daale.</p></div>
+  <div class="remember"><b class="lab">Yaad rakho</b><ul><li>Managerial work: <b>brevity, variety, fragmentation</b>.</li><li>Communication zyada tar <b>zubani</b> (verbal).</li><li>Management <b>science + art</b> hai aur har idare mein lagoo.</li></ul></div>
+</section>
+
+<section id="recap" data-toc="8. Recap and quiz">
+  <h2><span class="n">RECAP</span>Chapter 1 ki kahani, ek nazar mein</h2>
+  <div class="story">
+    <span class="ribbon">Kahani Suno</span>
+    <p>Aliya ne demo ki naakami se seekha ke <b>acha coder hona kaafi nahi</b>. Management ek <b>process</b> hai (plan, organize, lead, control), manager <b>teen satehon</b> par kaam karte hain, <b>das roles</b> nibhate hain, aur <b>teen skills</b> ka sahi mix chahiye. Aur sab se barhkar: manager ka din chhote chhote tukron mein guzarta hai.</p>
+    <p>Agle chapter mein Aliya ko pata chalega ke RahNuma sirf apni team se nahi chalti: bahar ka mausam (competitors, qanoon, dollar) aur andar ki culture bhi faisle karte hain.</p>
+  </div>
+  <div class="eng"><span class="lab">English · quick revision</span>
+    <ul style="margin:.2rem 0 0;padding-left:1.2rem">
+      <li>Management: planning, organizing, leading, controlling of resources (human, financial, physical, information) for goals, efficiently and effectively.</li>
+      <li>Levels: top, middle, first-line. Areas: marketing, financial, operations, HR, administrative, specialised.</li>
+      <li>Mintzberg: 10 roles in 3 categories (interpersonal, informational, decisional).</li>
+      <li>Katz: technical, human, conceptual skills; mix changes with level.</li>
+      <li>Managerial work: brevity, variety, fragmentation; mostly verbal communication.</li>
+    </ul></div>
+
+  <h3>Exam-ready answers</h3>
+  <details class="ex"><summary>Q1. Define management and explain its functions.</summary><p><b>Management</b> is the process of planning, organizing, leading and controlling an organization's human, financial, physical and information resources to achieve goals efficiently and effectively.</p><p><b>Planning</b> sets goals and decides actions. <b>Organizing</b> arranges tasks, people and authority. <b>Leading</b> motivates and directs people. <b>Controlling</b> monitors performance against plans and takes corrective action. The functions are interrelated and continuous. <em>Example:</em> in a software team, sprint planning (planning), assigning modules (organizing), daily stand-ups (leading) and a burn-down chart (controlling).</p></details>
+  <details class="ex"><summary>Q2. Explain Mintzberg's managerial roles.</summary><p>Mintzberg grouped ten roles into three categories. <b>Interpersonal:</b> figurehead, leader, liaison. <b>Informational:</b> monitor, disseminator, spokesperson. <b>Decisional:</b> entrepreneur, disturbance handler, resource allocator, negotiator. A manager performs many of these roles in a single day, with emphasis depending on level and organization.</p></details>
+  <details class="ex"><summary>Q3. Differentiate between efficiency and effectiveness.</summary><p><b>Efficiency</b> means getting the most output from given inputs (doing things right), measured by the ratio of output to input. <b>Effectiveness</b> means achieving the right goals (doing the right things). An organization can be efficient but ineffective, for example building the wrong feature very quickly, so managers must pursue both.</p></details>
+  <details class="ex"><summary>Q4. Describe the three managerial skills and how they vary by level.</summary><p>Technical skills are job-specific knowledge; human skills are the ability to work with and motivate people; conceptual skills are the ability to see the organization as a whole. Technical skills matter most for first-line managers, conceptual skills for top managers, and human skills are important at all levels.</p></details>
+
+  <div class="quiz" id="quizbox" style="margin-top:1.6rem"></div>
+</section>
+
+<div class="pager"><a class="btn line" href="index.html">&larr; Home</a><a class="btn" href="chapter-2.html">Chapter 2: The Environment and Culture of Management &rarr;</a></div></div></div>
+</main>
+<footer class="site-footer"><div class="wrap fg">
+<div><h4>MforMathodology</h4><p>Intuition before formalism, stories before definitions. This is the <b>Kahani Suno</b> edition of the GE-192 management course for CS undergraduates.</p>
+<p class="small" style="color:#9fc3c1">Educational material. Chapter titles follow your course outline; confirm the prescribed textbook and any examples with your instructor. The ChaiCode Labs characters and numbers in stories are fictional.</p></div>
+<div><h4>Chapters live</h4><ul><li><a href="chapter-1.html">Chapter 1: Managing and the Manager&#x27;s Job</a></li><li><a href="chapter-2.html">Chapter 2: The Environment and Culture of Management</a></li></ul></div>
+<div><h4>Quick links</h4><ul><li><a href="index.html">Home</a></li><li><a href="index.html#chapters">All chapters</a></li><li><a href="index.html#about">Course info and CLOs</a></li></ul></div>
+</div></footer>
+<script src="assets/site.js"></script>
+<script>
+
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+
+  /* efficiency vs effectiveness calculator */
+  function eff() {
+    var g = function (id) { return Math.max(0, parseFloat($('#' + id).value) || 0); };
+    var goal = g('goal') || 1;
+    var A = { h: g('ah') || 1, d: g('ad'), r: Math.min(g('ar'), g('ad')) };
+    var B = { h: g('bh') || 1, d: g('bd'), r: Math.min(g('br'), g('bd')) };
+    var fa = A.d / A.h, fb = B.d / B.h;
+    var ea = Math.min(100, A.r / goal * 100), eb = Math.min(100, B.r / goal * 100);
+    $('#effout').innerHTML = '<table class="terms" style="margin:0"><thead><tr><th></th><th>Efficiency<br>(shipped / hour)</th><th>Effectiveness<br>(requested / goal)</th></tr></thead><tbody>' +
+      '<tr><td>Team A</td><td>' + fa.toFixed(3) + '</td><td>' + ea.toFixed(0) + '%</td></tr>' +
+      '<tr><td>Team B</td><td>' + fb.toFixed(3) + '</td><td>' + eb.toFixed(0) + '%</td></tr></tbody></table>' +
+      '<p style="margin:.6rem 0 0"><b>Padhna:</b> ' + (fa > fb ? 'Team A zyada efficient hai' : (fa < fb ? 'Team B zyada efficient hai' : 'Dono barabar efficient hain')) + ', aur ' + (ea > eb ? 'Team A zyada effective hai.' : (ea < eb ? 'Team B zyada effective hai.' : 'dono barabar effective hain.')) + ' ' + (((fa > fb) !== (ea > eb)) && fa !== fb && ea !== eb ? 'Dekha? Jo team tez hai wo zaroori nahi ke sahi cheez bana rahi ho.' : '') + '</p>';
+  }
+  ['goal', 'ah', 'bh', 'ad', 'ar', 'bd', 'br'].forEach(function (id) { $('#' + id).addEventListener('input', eff); });
+  eff();
+
+  /* POLC game */
+  MFM.mini(document.getElementById('polcGame'), [
+    { q: 'Aliya tay karti hai: "March tak 500 active riders."', o: ['Planning', 'Organizing', 'Leading', 'Controlling'], a: 0, why: 'Goal setting is planning.' },
+    { q: 'Hamza payments par, Sana ride screen par, Bilal testing par.', o: ['Planning', 'Organizing', 'Leading', 'Controlling'], a: 1, why: 'Dividing tasks and assigning people is organizing.' },
+    { q: 'Demo crash ke baad Aliya team ko hosla deti hai aur wajah samjhati hai.', o: ['Planning', 'Organizing', 'Leading', 'Controlling'], a: 2, why: 'Motivating and communicating is leading.' },
+    { q: 'Crash-rate dashboard dekh kar release rollback karna.', o: ['Planning', 'Organizing', 'Leading', 'Controlling'], a: 3, why: 'Monitoring results and correcting is controlling.' },
+    { q: 'Agle sprint ke liye 3 features chunna.', o: ['Planning', 'Organizing', 'Leading', 'Controlling'], a: 0, why: 'Choosing what to do next is planning.' },
+    { q: 'Tay karna ke pull request kaun approve karega.', o: ['Planning', 'Organizing', 'Leading', 'Controlling'], a: 1, why: 'Authority and reporting design is organizing.' },
+    { q: 'Bilal ko one-to-one mein feedback dena.', o: ['Planning', 'Organizing', 'Leading', 'Controlling'], a: 2, why: 'Guiding and developing people is leading.' },
+    { q: 'Planned sprint velocity ko actual se compare karna.', o: ['Planning', 'Organizing', 'Leading', 'Controlling'], a: 3, why: 'Comparing actual with plan is controlling.' }
+  ], { done: 'Shabash! Aap ne POLC pehchan liya.' });
+
+  /* pyramid */
+  var LV = {
+    top: { t: 'Top managers (executives)', ex: 'CEO, CTO, VP Engineering, founder', f: 'Poore idare ki direction, mission, long-term strategy, bade resources.', h: 'Time horizon: saalon tak.', q: '"Hum kis taraf ja rahe hain?"', r: 'Aliya sochti hai: agle saal 5 shehron mein expand karein ya safety platform banayein?' },
+    mid: { t: 'Middle managers', ex: 'Engineering manager, product/project manager, department head', f: 'Top ki strategy ko plans mein badalna, teams ke beech rabta aur coordination.', h: 'Time horizon: mahine.', q: '"Strategy ko plan mein kaise badlein?"', r: 'Engineering manager backend aur mobile teams ko city-launch ke liye align karta hai.' },
+    first: { t: 'First-line managers', ex: 'Team lead, scrum master, tech lead, supervisor', f: 'Roz ka kaam, operating employees ki nigrani, direct guidance.', h: 'Time horizon: din se hafte.', q: '"Aaj kaun kya karega?"', r: 'Bilal 3 testers ki team lead hai aur bugs ka bantwara karta hai.' }
+  };
+  function showLv(k) {
+    var d = LV[k];
+    $('#lvPanel').innerHTML = '<p><b>' + d.t + '</b><br><span class="small">Titles: ' + d.ex + '</span></p><p>' + d.f + ' <b>' + d.h + '</b></p><p><b>Typical sawal:</b> ' + d.q + '</p><p style="margin:0"><b>RahNuma:</b> ' + d.r + '</p>';
+    [['lvTop', 'top'], ['lvMid', 'mid'], ['lvFirst', 'first']].forEach(function (p) { var g = document.getElementById(p[0]); g.style.opacity = p[1] === k ? '1' : '.62'; });
+  }
+  [['lvTop', 'top'], ['lvMid', 'mid'], ['lvFirst', 'first']].forEach(function (p) {
+    var g = document.getElementById(p[0]);
+    g.addEventListener('click', function () { showLv(p[1]); });
+    g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showLv(p[1]); } });
+  });
+  showLv('first');
+
+  /* roles game */
+  MFM.mini(document.getElementById('roleGame'), [
+    { q: 'Aliya campus transport office ke saath rishta banati hai taake carpool stops mil saken.', o: ['Liaison', 'Figurehead', 'Monitor', 'Negotiator'], a: 0, why: 'Building outside relationships is the liaison role.' },
+    { q: 'Wo roz analytics aur user reviews parhti hai.', o: ['Disseminator', 'Monitor', 'Spokesperson', 'Leader'], a: 1, why: 'Scanning for information is the monitor role.' },
+    { q: 'Cloud provider se discount aur credits par baat.', o: ['Negotiator', 'Entrepreneur', 'Liaison', 'Figurehead'], a: 0, why: 'Bargaining is the negotiator role.' },
+    { q: 'Hamza aur Sana ke jhagre ko sulajhana.', o: ['Resource allocator', 'Disturbance handler', 'Leader', 'Monitor'], a: 1, why: 'Responding to unexpected problems is the disturbance handler role.' },
+    { q: 'Investors ko RahNuma ki taraf se update dena.', o: ['Spokesperson', 'Disseminator', 'Figurehead', 'Entrepreneur'], a: 0, why: 'Speaking for the organization to outsiders is the spokesperson role. Passing information inside is disseminator.' },
+    { q: 'Verified-student badge ka naya idea shuru karna.', o: ['Entrepreneur', 'Monitor', 'Liaison', 'Disturbance handler'], a: 0, why: 'Initiating improvement is the entrepreneur role.' }
+  ], { done: 'Shabash! Ab das roles aap ki ungliyon par hain.' });
+
+  /* skill bars */
+  var SK = { first: [['Technical', 85, '#FA972C'], ['Human', 70, '#086368'], ['Conceptual', 25, '#04363A']], mid: [['Technical', 55, '#FA972C'], ['Human', 80, '#086368'], ['Conceptual', 55, '#04363A']], top: [['Technical', 25, '#FA972C'], ['Human', 70, '#086368'], ['Conceptual', 90, '#04363A']] };
+  function bars(k) {
+    $('#skillBars').innerHTML = SK[k].map(function (r) { return '<div class="row"><span>' + r[0] + '</span><div class="trk"><i style="width:' + r[1] + '%;background:' + r[2] + '"></i></div><span>' + r[1] + '</span></div>'; }).join('');
+    document.querySelectorAll('[data-skilltabs] button').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.lv === k)); });
+  }
+  document.querySelectorAll('[data-skilltabs] button').forEach(function (b) { b.addEventListener('click', function () { bars(b.dataset.lv); }); });
+  bars('first');
+
+  /* fragmentation */
+  function frag() {
+    var h = +$('#hrs').value, n = +$('#intr').value;
+    $('#hrsv').textContent = h + ' hours = ' + h * 60 + ' minutes';
+    $('#intrv').textContent = n + ' activities';
+    var avg = h * 60 / n;
+    $('#fragout').innerHTML = 'Average length of one activity = ' + (h * 60) + ' / ' + n + ' = <span class="big">' + avg.toFixed(1) + ' min</span><p style="margin:.4rem 0 0">' + (avg < 15 ? 'Itne chhote tukron mein deep, lamba kaam mushkil hai. Isay hi fragmentation kehte hain.' : 'Is din mein kuch lamba kaam mumkin hai.') + '</p>';
+  }
+  $('#hrs').addEventListener('input', frag); $('#intr').addEventListener('input', frag); frag();
+
+  /* chapter quiz */
+  MFM.quiz('quizbox', 1, [
+    { q: 'Which statement best defines management?', o: ['Doing every task yourself', 'Planning, organizing, leading and controlling resources to achieve goals', 'Supervising only people', 'Writing company policy'], a: 1, why: 'Management is the four-function process applied to all resources.', wu: 'Plan, organize, lead, control.' },
+    { q: 'Efficiency is best described as:', o: ['Doing the right things', 'Using resources wisely to get output (doing things right)', 'Setting goals', 'Having many employees'], a: 1, why: 'Efficiency = output relative to input.', wu: 'Kaam sahi tareeqe se.' },
+    { q: 'A team ships many features quickly, but users wanted different ones. The team is:', o: ['Efficient and effective', 'Efficient but not effective', 'Effective but not efficient', 'Neither efficient nor effective'], a: 1, why: 'Fast output of the wrong things is efficient but ineffective.', wu: 'Tez magar ghalat rukh.' },
+    { q: 'Which is a first-line manager?', o: ['CEO', 'VP Engineering', 'Scrum master or team lead', 'Board member'], a: 2, why: 'First-line managers supervise operating employees directly.', wu: 'Team lead first-line hota hai.' },
+    { q: 'Announcing company results to the press is the:', o: ['Liaison role', 'Spokesperson role', 'Monitor role', 'Negotiator role'], a: 1, why: 'Spokesperson speaks for the organization to outsiders.', wu: 'Bahar ki taraf se bolna.' },
+    { q: 'Who proposed the three skills technical, human and conceptual?', o: ['Fayol', 'Mintzberg', 'Katz', 'Taylor'], a: 2, why: 'Robert Katz (1955).', wu: 'Katz ne teen skills di.' },
+    { q: 'Which skill is relatively MOST important for top managers?', o: ['Technical', 'Conceptual', 'Typing speed', 'None'], a: 1, why: 'Top managers must see the whole organization.', wu: 'Top par conceptual zyada.' },
+    { q: 'Managerial work is characterised by:', o: ['Long uninterrupted tasks', 'Brevity, variety and fragmentation', 'Mostly written reports', 'No communication'], a: 1, why: 'Mintzberg found short, varied, interrupted activities, mostly verbal.', wu: 'Chhote, mukhtalif, tootay hue kaam.' }
+  ]);
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#04363A">
+<title>Organizational Management, Kahani Suno style (GE-192) | MforMathodology</title>
+<meta name="description" content="Kahani Suno style management course for CS undergraduate students (GE-192).">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&family=JetBrains+Mono:wght@500;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>/* MforMathodology · Kahani Suno · Management (GE-192)
+   Brand: deep teal #04363A, orange #FA972C, yellow #FFC845, cream #FBF5E8
+   Style: 2px dark borders, hard offset shadows, playful but readable.
+   Fonts: Fraunces (headings), Work Sans (body), JetBrains Mono (labels), Caveat (handwritten notes) */
+:root {
+  --teal-900: #04363A; --teal-800: #06494f; --teal-700: #086368; --teal-100: #d6ecec; --teal-50: #eaf5f4;
+  --orange: #FA972C; --orange-dark: #96500a; --orange-soft: #fff0dc;
+  --yellow: #FFC845; --yellow-soft: #fff6d6;
+  --cream: #FBF5E8; --paper: #fffdf8; --ink: #0f2a2c; --muted: #4f6b6d; --line: #e6dcc5; --line2: #b9d3d1;
+  --red: #b4432f; --red-soft: #fdeae6; --green: #1f7a4d; --green-soft: #e3f4ea;
+  --r: 16px; --bd: 2px solid var(--teal-900);
+  --hs: 4px 4px 0 var(--teal-900); --hs-sm: 3px 3px 0 var(--teal-900); --hs-lg: 6px 6px 0 var(--teal-900);
+  --shadow: var(--hs);
+  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --sans: "Work Sans", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --hand: "Caveat", "Comic Sans MS", cursive;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+html, body { overflow-x: clip; }
+body { margin: 0; background-color: var(--cream); background-image: radial-gradient(rgba(4, 54, 58, .10) 1px, transparent 1.2px); background-size: 22px 22px; color: var(--ink); font: 400 17px/1.7 var(--sans); -webkit-text-size-adjust: 100%; }
+h1, h2, h3, h4 { font-family: var(--serif); color: var(--teal-900); line-height: 1.2; margin: 0; }
+h1 { font-weight: 800; }
+p { margin: 0 0 1rem; }
+a { color: var(--teal-700); }
+code { font: 500 .88em var(--mono); background: var(--teal-50); color: var(--teal-800); padding: .08rem .35rem; border-radius: 6px; }
+button { font: inherit; cursor: pointer; }
+img, svg { max-width: 100%; }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; border-radius: 6px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--teal-900); color: #fff; padding: .6rem 1rem; z-index: 99; border-radius: 8px; }
+.skip:focus { left: 8px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 1.25rem; }
+.mono { font-family: var(--mono); }
+.hand { font-family: var(--hand); }
+
+/* ---------- header ---------- */
+.site-header { position: sticky; top: 0; z-index: 50; background: var(--cream); border-bottom: var(--bd); }
+.hdr { display: flex; align-items: center; gap: 1rem; padding: .6rem 0; }
+.brand { display: flex; align-items: center; gap: .65rem; text-decoration: none; color: var(--teal-900); min-width: 0; }
+.brand .mark { width: 42px; height: 42px; border-radius: 12px; background: var(--teal-900); color: var(--yellow); display: grid; place-items: center; font: 800 1.15rem var(--serif); flex: none; border: var(--bd); box-shadow: 3px 3px 0 var(--orange); transition: transform .15s; }
+.brand:hover .mark { transform: rotate(-6deg); }
+.brand b { font: 800 1.05rem var(--serif); display: block; line-height: 1.1; }
+.brand small { font: 500 .62rem var(--mono); color: var(--muted); letter-spacing: .05em; text-transform: uppercase; }
+.nav { margin-left: auto; display: flex; align-items: center; gap: .3rem; }
+.nav a { text-decoration: none; color: var(--teal-900); font-weight: 600; font-size: .9rem; padding: .4rem .8rem; border-radius: 999px; border: 2px solid transparent; }
+.nav a:hover { border-color: var(--teal-900); background: #fff; }
+.nav a[aria-current="page"] { background: var(--teal-900); color: var(--yellow); }
+.modebtn { border: var(--bd); background: #fff; color: var(--teal-900); border-radius: 999px; font: 700 .72rem var(--mono); padding: .4rem .85rem; letter-spacing: .04em; box-shadow: 2px 2px 0 var(--teal-900); transition: transform .08s, box-shadow .08s; }
+.modebtn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--teal-900); }
+.modebtn[aria-pressed="true"] { background: var(--teal-900); color: var(--yellow); }
+.mypro { font: 700 .7rem var(--mono); letter-spacing: .04em; color: var(--teal-900); background: var(--yellow); border: var(--bd); border-radius: 999px; padding: .38rem .7rem; white-space: nowrap; }
+.menubtn { display: none; margin-left: auto; border: var(--bd); background: #fff; border-radius: 10px; padding: .35rem .7rem; font-weight: 800; color: var(--teal-900); box-shadow: 2px 2px 0 var(--teal-900); }
+.scrollbar { position: absolute; left: 0; bottom: -2px; height: 4px; width: 0; background: var(--orange); }
+
+/* ---------- hero ---------- */
+.hero { background-color: var(--teal-900); background-image: radial-gradient(rgba(255, 200, 69, .16) 1.2px, transparent 1.5px); background-size: 26px 26px; color: var(--cream); padding: clamp(2.2rem, 6vw, 4.5rem) 0 clamp(2.6rem, 6vw, 4.4rem); position: relative; overflow: hidden; border-bottom: var(--bd); }
+.hero::after { content: "Σ"; position: absolute; right: -2rem; bottom: -6rem; font: 800 22rem/1 var(--serif); color: rgba(255, 200, 69, .06); pointer-events: none; }
+.hero .wrap { position: relative; z-index: 1; }
+.hero h1 { color: #fff; font-size: clamp(2.1rem, 5.6vw, 3.8rem); max-width: 16ch; letter-spacing: -.01em; }
+.hero h1 em { color: var(--yellow); font-style: normal; background: linear-gradient(transparent 82%, rgba(250, 151, 44, .55) 82%); }
+.hero p.lead { font-size: clamp(1.02rem, 2vw, 1.22rem); max-width: 58ch; color: #e6f2f1; margin: 1rem 0 1.5rem; }
+.hero .tag { font: 500 .72rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--yellow); margin-bottom: .8rem; display: block; }
+.hero .scribble { font: 700 1.8rem var(--hand); color: var(--yellow); transform: rotate(-2deg); display: inline-block; margin-bottom: .5rem; }
+.hero-grid { display: grid; grid-template-columns: 1.25fr .95fr; gap: 2.4rem; align-items: center; }
+.btn { display: inline-block; text-decoration: none; border: var(--bd); background: var(--orange); color: var(--teal-900); font-weight: 800; padding: .75rem 1.3rem; border-radius: 12px; box-shadow: var(--hs); transition: transform .08s, box-shadow .08s; }
+.btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--teal-900); }
+.btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--teal-900); }
+.hero .btn { box-shadow: 4px 4px 0 var(--yellow); }
+.hero .btn:hover { box-shadow: 5px 5px 0 var(--yellow); }
+.hero .btn:active { box-shadow: 1px 1px 0 var(--yellow); }
+.btn.ghost { background: transparent; color: var(--cream); border-color: rgba(251, 245, 232, .8); box-shadow: none; }
+.hero .btn.ghost:hover { background: rgba(255, 255, 255, .1); box-shadow: none; }
+.btn.line { background: #fff; color: var(--teal-900); }
+.btn.sm { padding: .42rem .9rem; font-size: .85rem; border-radius: 10px; box-shadow: var(--hs-sm); }
+.btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+.btn-row { display: flex; flex-wrap: wrap; gap: .8rem; }
+.crumbs { font: 500 .72rem var(--mono); color: #bfe0de; margin-bottom: 1rem; letter-spacing: .04em; }
+.crumbs a { color: #fff; }
+.chip { display: inline-block; font: 600 .68rem var(--mono); letter-spacing: .04em; padding: .26rem .65rem; border-radius: 999px; background: var(--teal-50); color: var(--teal-800); border: 1.5px solid var(--teal-900); }
+.chip.o { background: var(--orange-soft); color: var(--orange-dark); }
+.chip.y { background: var(--yellow-soft); color: #6b4f00; }
+.chip.g { background: var(--green-soft); color: var(--green); }
+.hero .chip { background: rgba(255, 255, 255, .1); color: #fff; border-color: rgba(255, 255, 255, .45); }
+.hero-card { background: var(--paper); color: var(--ink); border: var(--bd); border-radius: 18px; padding: 1.1rem 1.3rem; box-shadow: 6px 6px 0 var(--orange); transform: rotate(.8deg); }
+.hero-card h3 { color: var(--teal-900); font-size: 1.05rem; margin-bottom: .5rem; }
+.hero-card ul { margin: 0; padding-left: 1.1rem; font-size: .93rem; color: var(--ink); }
+.hero-card li { margin-bottom: .2rem; }
+
+/* resume + proof strip (home) */
+.resume { display: flex; align-items: center; gap: .9rem; flex-wrap: wrap; background: var(--yellow); color: var(--teal-900); border: var(--bd); border-radius: 14px; padding: .7rem 1rem; box-shadow: 4px 4px 0 var(--orange); text-decoration: none; margin: 0 0 1.3rem; max-width: 34rem; }
+.resume[hidden] { display: none; }
+.resume b { font-family: var(--serif); }
+.resume small { font: 600 .68rem var(--mono); letter-spacing: .05em; text-transform: uppercase; display: block; }
+.resume .go { margin-left: auto; font-weight: 800; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: -1px; background: var(--paper); border-bottom: var(--bd); }
+.stats div { padding: .9rem 1rem; border-right: 2px solid var(--teal-900); text-align: center; }
+.stats div:last-child { border-right: 0; }
+.stats b { display: block; font: 800 1.7rem/1.1 var(--serif); color: var(--teal-900); }
+.stats span { font: 600 .68rem var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+
+/* story chat mock */
+.chat { background: var(--paper); border: var(--bd); border-radius: 18px; padding: 1rem 1.1rem 1.1rem; box-shadow: 6px 6px 0 var(--orange); color: var(--ink); transform: rotate(.8deg); }
+.chat .scene { font: 500 .68rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: .7rem; }
+.bub { display: flex; gap: .6rem; align-items: flex-end; margin-bottom: .7rem; }
+.bub .av { width: 36px; height: 36px; border-radius: 50%; border: var(--bd); display: grid; place-items: center; font: 800 .95rem var(--serif); flex: none; }
+.bub p { margin: 0; padding: .55rem .8rem; border: var(--bd); border-radius: 14px 14px 14px 4px; background: #fff; font-size: .93rem; line-height: 1.5; }
+.bub.r { flex-direction: row-reverse; }
+.bub.r p { border-radius: 14px 14px 4px 14px; background: var(--teal-900); color: #fff; }
+.bub.r p b { color: var(--yellow); }
+.bub p b { font-family: var(--serif); }
+.chat .arrow { font: 700 1.2rem var(--hand); color: var(--orange-dark); display: block; margin: .2rem 0 .5rem; }
+.chat .eng { margin: 0; font-size: .86rem; }
+
+/* ---------- sections + cards ---------- */
+.section { padding: clamp(2.2rem, 5vw, 3.8rem) 0; }
+.section.alt { background: #f4ecd8; border-top: var(--bd); border-bottom: var(--bd); }
+.section h2 { font-size: clamp(1.6rem, 3.6vw, 2.4rem); margin-bottom: .5rem; }
+.kicker { font: 700 .72rem var(--mono); letter-spacing: .08em; color: var(--orange-dark); text-transform: uppercase; display: block; margin-bottom: .4rem; }
+.sub { color: var(--muted); max-width: 66ch; }
+.card { background: var(--paper); border: var(--bd); border-radius: var(--r); padding: clamp(1rem, 2.6vw, 1.6rem); box-shadow: var(--hs); }
+.grid { display: grid; gap: 1.3rem; }
+.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ccard { display: flex; flex-direction: column; gap: .5rem; text-decoration: none; color: var(--ink); background: var(--paper); border: var(--bd); border-radius: var(--r); padding: 1.1rem 1.2rem 1.2rem; position: relative; box-shadow: var(--hs); transition: transform .1s, box-shadow .1s; }
+a.ccard:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--orange); }
+a.ccard:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--teal-900); }
+.ccard .no { font: 800 1.7rem var(--serif); color: var(--teal-900); line-height: 1; align-self: flex-start; background: var(--yellow); border: var(--bd); border-radius: 10px; padding: .25rem .6rem; box-shadow: 2px 2px 0 var(--teal-900); }
+.ccard h3 { font-size: 1.15rem; }
+.ccard p { font-size: .9rem; color: var(--muted); margin: 0; }
+.ccard .foot { margin-top: auto; display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; padding-top: .6rem; }
+.ccard.soon { background: #f6efdd; border-style: dashed; box-shadow: none; }
+.ccard.soon .no { background: #fff; color: var(--muted); border-color: var(--muted); box-shadow: none; }
+.ccard .bar { height: 10px; border-radius: 999px; background: #fff; border: 2px solid var(--teal-900); overflow: hidden; width: 100%; }
+.ccard .bar i { display: block; height: 100%; background: var(--orange); width: 0; transition: width .6s; }
+.ccard .time { font: 600 .68rem var(--mono); color: var(--muted); letter-spacing: .04em; }
+.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.3rem; }
+.steps li { counter-increment: s; background: var(--paper); border: var(--bd); border-radius: var(--r); padding: 3.3rem 1.1rem 1.1rem; position: relative; box-shadow: var(--hs); font-size: .95rem; line-height: 1.55; }
+.steps li::before { content: counter(s); position: absolute; left: 1rem; top: .8rem; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--teal-900); color: var(--yellow); display: grid; place-items: center; font: 800 1.05rem var(--serif); box-shadow: 2px 2px 0 var(--orange); }
+.steps li:not(:last-child)::after { content: "→"; position: absolute; right: -1.15rem; top: 1.1rem; font: 800 1.2rem var(--serif); color: var(--teal-900); z-index: 2; }
+.steps b { font-family: var(--serif); color: var(--teal-900); display: block; font-size: 1.08rem; margin-bottom: .2rem; }
+.cast { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
+.person { background: var(--paper); border: var(--bd); border-radius: var(--r); padding: 1rem .8rem; text-align: center; box-shadow: var(--hs); transition: transform .12s; }
+.person:hover { transform: rotate(-1.5deg) translateY(-3px); }
+.avatar { width: 60px; height: 60px; border-radius: 50%; margin: 0 auto .6rem; display: grid; place-items: center; font: 800 1.5rem var(--serif); color: var(--teal-900); border: var(--bd); box-shadow: 3px 3px 0 var(--teal-900); }
+.person b { display: block; font-family: var(--serif); color: var(--teal-900); }
+.person small { color: var(--muted); font-size: .8rem; line-height: 1.35; display: block; }
+.modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.3rem; }
+.mode { background: var(--paper); border: var(--bd); border-radius: var(--r); padding: 1.2rem 1.3rem; box-shadow: var(--hs); }
+.mode.story-m { background: var(--teal-900); color: #eef6f5; box-shadow: 4px 4px 0 var(--orange); }
+.mode.story-m h3 { color: var(--yellow); }
+.mode h3 { font-size: 1.25rem; margin-bottom: .3rem; }
+.mode p { font-size: .95rem; }
+.mode .btn { margin-top: .3rem; }
+.kv { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.kv th, .kv td { padding: .6rem .8rem; border: 2px solid var(--teal-900); text-align: left; vertical-align: top; }
+.kv th { background: var(--yellow-soft); width: 30%; color: var(--teal-900); }
+.kv td { background: var(--paper); }
+.tbl { overflow-x: auto; }
+.tbl:has(.kv) { border-radius: 12px; box-shadow: var(--hs); }
+.faq details { background: var(--paper); border: var(--bd); border-radius: 14px; padding: .8rem 1.1rem; margin-bottom: .8rem; box-shadow: var(--hs-sm); }
+.faq summary { cursor: pointer; font: 700 1.05rem var(--serif); color: var(--teal-900); }
+.faq details[open] summary { margin-bottom: .4rem; }
+.faq details p:last-child { margin: 0; }
+
+/* ---------- chapter layout ---------- */
+.chapter { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 2rem; align-items: start; padding: 2rem 0 3rem; }
+.toc { position: sticky; top: 92px; background: var(--paper); border: var(--bd); border-radius: var(--r); padding: .9rem; max-height: calc(100vh - 110px); overflow: auto; box-shadow: var(--hs); }
+.toc h4 { font: 700 .68rem var(--mono); letter-spacing: .08em; color: var(--muted); text-transform: uppercase; margin-bottom: .5rem; }
+.toc a { display: block; text-decoration: none; color: var(--ink); font-size: .88rem; padding: .38rem .6rem; border-radius: 8px; line-height: 1.35; border: 2px solid transparent; }
+.toc a:hover { border-color: var(--teal-900); }
+.toc a.on { background: var(--teal-900); color: var(--yellow); }
+.main > section { margin-bottom: 2.8rem; }
+.main h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); margin: 0 0 .8rem; }
+.main h2 .n { font: 800 .78rem var(--mono); color: var(--teal-900); letter-spacing: .06em; display: block; width: fit-content; margin-bottom: .6rem; background: var(--yellow); border: var(--bd); border-radius: 999px; padding: .1rem .7rem; }
+.main h3 { font-size: 1.2rem; margin: 1.4rem 0 .5rem; }
+
+/* Kahani Suno story card */
+.story { background: var(--teal-900); color: #f2f7f6; border: var(--bd); border-radius: 20px; padding: clamp(1.3rem, 3vw, 2rem); position: relative; margin: 1.6rem 0 1.4rem; box-shadow: 6px 6px 0 var(--orange); }
+.story .ribbon { position: absolute; top: -18px; left: 20px; background: var(--orange); color: var(--teal-900); font: 700 1.3rem var(--hand); padding: .05rem .95rem; border-radius: 8px; border: var(--bd); transform: rotate(-2deg); box-shadow: 3px 3px 0 var(--teal-900); }
+.story p { color: #eef6f5; font-size: 1.05rem; line-height: 1.85; }
+.story p:last-child { margin-bottom: 0; }
+.story q { color: var(--yellow); quotes: "“" "”"; font-weight: 600; }
+.story .who { color: var(--yellow); font-weight: 700; }
+.story .scene { font: 500 .72rem var(--mono); color: #9fd0cd; letter-spacing: .06em; text-transform: uppercase; margin-bottom: .6rem; display: block; }
+
+/* callouts */
+.eg { background: var(--yellow-soft); border: 2px dashed var(--teal-900); border-radius: 16px; padding: 1rem 1.2rem; margin: 1.2rem 0; position: relative; }
+.eg .lab { font: 700 1.25rem var(--hand); color: #6b4f00; display: block; margin-bottom: .2rem; }
+.eg p:last-child { margin-bottom: 0; }
+.remember { background: var(--orange-soft); border: var(--bd); border-left-width: 8px; border-radius: 12px; padding: .9rem 1.1rem; margin: 1.2rem 0; box-shadow: var(--hs-sm); }
+.remember b.lab { font: 700 1.25rem var(--hand); color: var(--orange-dark); display: block; }
+.remember ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+.eng { background: #fff; border: var(--bd); border-left: 8px solid var(--teal-700); border-radius: 12px; padding: .9rem 1.1rem; margin: 1.2rem 0; font-size: .96rem; box-shadow: var(--hs-sm); }
+.eng .lab { font: 700 .68rem var(--mono); letter-spacing: .08em; color: var(--teal-700); text-transform: uppercase; display: block; margin-bottom: .3rem; }
+.eng p:last-child, .remember p:last-child { margin-bottom: 0; }
+.think { background: var(--teal-50); border: var(--bd); border-radius: 14px; padding: .9rem 1.1rem; margin: 1.2rem 0; box-shadow: var(--hs-sm); }
+.think .lab { font: 700 1.25rem var(--hand); color: var(--teal-700); display: block; }
+.think .ans { display: none; margin-top: .6rem; padding-top: .6rem; border-top: 2px dashed var(--teal-900); }
+.think.open .ans { display: block; }
+.note { font: 700 1.3rem var(--hand); color: var(--orange-dark); transform: rotate(-1deg); transform-origin: left top; display: block; max-width: 100%; }
+.formula { font: 500 .95rem var(--mono); background: #fff; border: var(--bd); border-radius: 10px; padding: .6rem .9rem; display: block; margin: .8rem 0; color: var(--teal-900); overflow-x: auto; }
+.terms { width: 100%; border-collapse: collapse; font-size: .92rem; margin: .8rem 0 1.2rem; }
+.terms th { background: var(--teal-900); color: var(--cream); text-align: left; padding: .55rem .7rem; font: 600 .72rem var(--mono); letter-spacing: .05em; text-transform: uppercase; }
+.terms td { padding: .6rem .7rem; border-bottom: 2px solid var(--teal-900); vertical-align: top; background: var(--paper); }
+.terms td:first-child { font-weight: 700; color: var(--teal-900); width: 24%; }
+.cmp { width: 100%; border-collapse: collapse; font-size: .9rem; min-width: 640px; }
+.cmp th { background: var(--teal-700); color: #fff; padding: .55rem .7rem; text-align: left; font-size: .8rem; border: 2px solid var(--teal-900); }
+.cmp td { padding: .6rem .7rem; border: 2px solid var(--teal-900); background: var(--paper); vertical-align: top; }
+.cmp td:first-child { font-weight: 700; color: var(--teal-900); background: var(--yellow-soft); }
+
+/* interactive widgets */
+.widget { background: var(--paper); border: var(--bd); border-radius: 18px; padding: 1.1rem 1.2rem 1.3rem; margin: 1.6rem 0; box-shadow: var(--hs-lg); }
+.widget > .wt { font: 700 .7rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--teal-900); display: inline-block; margin-bottom: .4rem; background: var(--yellow); border: 2px solid var(--teal-900); border-radius: 999px; padding: .05rem .6rem; }
+.widget > h3 { margin: 0 0 .6rem; font-size: 1.15rem; }
+.tabs { display: flex; flex-wrap: wrap; gap: .45rem; margin: .4rem 0 .8rem; }
+.tabs button { border: var(--bd); background: #fff; color: var(--teal-900); font-weight: 700; font-size: .85rem; padding: .4rem .85rem; border-radius: 999px; box-shadow: 2px 2px 0 var(--teal-900); }
+.tabs button:active { transform: translate(2px, 2px); box-shadow: none; }
+.tabs button[aria-selected="true"] { background: var(--teal-900); color: var(--yellow); }
+.tabs > .tl { display: flex; flex-wrap: wrap; gap: .45rem; flex-basis: 100%; }
+.panel[hidden] { display: none; }
+.panel { background: var(--teal-50); border: 2px solid var(--teal-900); border-radius: 12px; padding: .8rem 1rem; font-size: .95rem; }
+.panel p:last-child { margin: 0; }
+.field { display: grid; gap: .25rem; margin-bottom: .6rem; }
+.field label { font: 600 .72rem var(--mono); color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+.field input[type=number], .field input[type=text], .field select { font: inherit; padding: .5rem .7rem; border: var(--bd); border-radius: 10px; background: #fff; width: 100%; }
+.field input[type=range] { width: 100%; accent-color: var(--orange-dark); }
+.out { background: #fff; border: 2px dashed var(--teal-900); border-radius: 12px; padding: .7rem 1rem; margin-top: .6rem; }
+.big { font: 800 1.8rem var(--serif); color: var(--teal-900); }
+.flips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.flip { background: none; border: 0; padding: 0; text-align: left; perspective: 900px; min-height: 190px; }
+.flip .in { position: relative; width: 100%; height: 100%; min-height: 190px; transition: transform .5s; transform-style: preserve-3d; }
+.flip[aria-pressed="true"] .in { transform: rotateY(180deg); }
+.flip .f, .flip .b { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 14px; padding: .9rem 1rem; overflow: auto; border: var(--bd); box-shadow: var(--hs-sm); }
+.flip .f { background: var(--teal-900); color: var(--cream); display: flex; flex-direction: column; justify-content: center; }
+.flip .f b { font: 800 1.15rem var(--serif); color: var(--yellow); }
+.flip .f small { font: 500 .66rem var(--mono); letter-spacing: .05em; color: #9fd0cd; margin-top: .3rem; }
+.flip .b { background: var(--yellow-soft); transform: rotateY(180deg); font-size: .86rem; line-height: 1.5; color: var(--ink); }
+.pyr { width: 100%; max-width: 560px; margin: 0 auto; display: block; }
+.pyr g { cursor: pointer; }
+.pyr polygon, .pyr path { transition: fill .15s; }
+.pyr g:hover polygon, .pyr g:hover path { filter: brightness(1.08); }
+.pyr text { pointer-events: none; font-family: var(--sans); }
+.bars { display: grid; gap: .55rem; margin: .6rem 0; }
+.bars .row { display: grid; grid-template-columns: 110px 1fr 46px; gap: .6rem; align-items: center; font-size: .88rem; }
+.bars .trk { height: 18px; background: #fff; border: 2px solid var(--teal-900); border-radius: 999px; overflow: hidden; }
+.bars .trk i { display: block; height: 100%; transition: width .4s; }
+.q2 { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.q2 button { text-align: left; border: var(--bd); background: #fff; border-radius: 12px; padding: .7rem .8rem; font-size: .88rem; color: var(--ink); min-height: 96px; box-shadow: 2px 2px 0 var(--teal-900); }
+.q2 button b { display: block; font-family: var(--serif); color: var(--teal-900); }
+.q2 button[aria-pressed="true"] { background: var(--yellow); }
+.mini .qq { margin: 0; }
+.opt { display: block; width: 100%; text-align: left; border: var(--bd); background: #fff; color: var(--ink); border-radius: 12px; padding: .6rem .85rem; margin-bottom: .5rem; font-size: .95rem; box-shadow: 2px 2px 0 var(--teal-900); transition: transform .08s, box-shadow .08s; }
+.opt:hover:not(:disabled) { background: var(--yellow-soft); transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--teal-900); }
+.opt:disabled { cursor: default; box-shadow: none; }
+.opt.right { background: var(--green-soft); border-color: var(--green); box-shadow: 2px 2px 0 var(--green); }
+.opt.wrong { background: var(--red-soft); border-color: var(--red); box-shadow: 2px 2px 0 var(--red); }
+.feedback { font-size: .9rem; margin-top: .4rem; padding: .6rem .8rem; border-radius: 10px; background: #fff; border: 2px dashed var(--teal-900); }
+.timeline { display: flex; height: 40px; border-radius: 10px; overflow: hidden; border: var(--bd); margin: .6rem 0; }
+.timeline i { display: block; height: 100%; border-right: 2px solid var(--teal-900); }
+
+/* quiz */
+.quiz { background: var(--paper); border: var(--bd); border-radius: 20px; padding: clamp(1rem, 3vw, 1.8rem); box-shadow: 7px 7px 0 var(--orange); }
+.qq { border: var(--bd); border-radius: 14px; padding: .9rem 1.1rem; margin-bottom: .9rem; background: #fff; }
+.qq.ok { background: var(--green-soft); border-color: var(--green); }
+.qq.bad { background: var(--red-soft); border-color: var(--red); }
+.qq .qt { font-weight: 700; margin-bottom: .5rem; }
+.qopt { display: flex; gap: .6rem; align-items: flex-start; padding: .35rem .3rem; cursor: pointer; border-radius: 8px; }
+.qopt:hover { background: var(--yellow-soft); }
+.qopt input { margin-top: .42rem; accent-color: var(--teal-700); }
+.score { font: 800 2.4rem var(--serif); color: var(--teal-900); }
+.pbar { height: 16px; border-radius: 999px; background: #fff; border: var(--bd); overflow: hidden; margin: .4rem 0 .8rem; }
+.pbar i { display: block; height: 100%; background: var(--orange); }
+.pager { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
+details.ex { background: #fff; border: var(--bd); border-radius: 12px; padding: .7rem 1rem; margin-bottom: .7rem; box-shadow: var(--hs-sm); }
+details.ex > summary { cursor: pointer; font-weight: 700; color: var(--teal-900); }
+details.ex[open] > summary { margin-bottom: .5rem; }
+
+/* ---------- footer ---------- */
+.site-footer { background: var(--teal-900); color: #cfe3e2; padding: 2.4rem 0; margin-top: 2rem; font-size: .9rem; border-top: var(--bd); }
+.site-footer a { color: var(--yellow); }
+.site-footer .fg { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1.5rem; }
+.site-footer h4 { color: var(--yellow); font-size: 1rem; margin-bottom: .5rem; }
+.site-footer ul { list-style: none; margin: 0; padding: 0; }
+.site-footer li { margin-bottom: .3rem; }
+.small { font-size: .82rem; color: var(--muted); }
+.site-footer .small { color: #9fc3c1; }
+
+/* scroll reveal (class added by JS only, so content is never hidden without JS) */
+.js .rv { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease; }
+.js .rv.in { opacity: 1; transform: none; }
+
+/* mode: exam = hide story, keep concise English */
+body[data-mode="exam"] .story, body[data-mode="exam"] .eg, body[data-mode="exam"] .scribble, body[data-mode="exam"] .story-only { display: none !important; }
+body[data-mode="story"] .exam-only { display: none !important; }
+
+@media (max-width: 980px) {
+  .hero-grid, .chapter { grid-template-columns: minmax(0, 1fr); }
+  .hero-card, .chat { transform: none; }
+  .toc { position: sticky; top: 61px; z-index: 40; max-height: none; display: flex; gap: .3rem; overflow-x: auto; padding: .5rem; margin: 0 -1.25rem; border-radius: 0; border-left: 0; border-right: 0; box-shadow: none; scrollbar-width: none; }
+  .toc::-webkit-scrollbar { display: none; }
+  .toc h4 { display: none; }
+  .toc a { white-space: nowrap; flex: none; border-color: var(--line2); background: #fff; border-radius: 999px; padding: .3rem .8rem; }
+  html { scroll-padding-top: 130px; }
+  .chapter { padding-top: 0; gap: 1.4rem; }
+  .g3, .g4, .flips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps li:nth-child(2)::after { display: none; }
+  .cast { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats div:nth-child(2) { border-right: 0; }
+  .stats div:nth-child(-n+2) { border-bottom: 2px solid var(--teal-900); }
+  .site-footer .fg { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  body { font-size: 16.5px; }
+  .menubtn { display: block; }
+  .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--cream); border-bottom: var(--bd); flex-direction: column; align-items: stretch; padding: .6rem 1.25rem 1rem; gap: .4rem; }
+  .nav.open { display: flex; }
+  .nav a { padding: .6rem .9rem; }
+  .brand small { display: none; }
+  .g2, .g3, .g4, .flips, .q2, .steps, .modes { grid-template-columns: minmax(0, 1fr); }
+  .steps li::after { display: none !important; }
+  .cast { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bars .row { grid-template-columns: 90px 1fr 42px; }
+  .terms td:first-child { width: 32%; }
+  .btn-row .btn { flex: 1 1 100%; text-align: center; }
+  .hero::after { font-size: 14rem; bottom: -3rem; }
+  .story { padding-top: 1.7rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } .js .rv { opacity: 1; transform: none; } }
+@media print { .site-header, .toc, .btn, .site-footer, .modebtn { display: none !important; } body { background: #fff; } .chapter { display: block; } .story { background: #fff; color: #000; border: 1px solid #000; box-shadow: none; } .story p { color: #000; } .js .rv { opacity: 1; transform: none; } }
+</style>
+</head>
+<body data-mode="story">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap hdr">
+<a class="brand" href="index.html"><span class="mark" aria-hidden="true">M</span><span><b>MforMathodology</b><small>Kahani Suno · Management</small></span></a>
+<nav class="nav" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="index.html#chapters">Chapters</a><a href="chapter-1.html">Ch 1</a><a href="chapter-2.html">Ch 2</a><a href="index.html#about">Course info</a><button type="button" id="modebtn" class="modebtn" aria-pressed="false" title="Story mode shows the full Kahani; Exam mode keeps only concise English notes">STORY MODE</button></nav>
+<button type="button" class="menubtn" aria-expanded="false" aria-label="Menu">Menu</button>
+</div><div class="scrollbar" aria-hidden="true"></div></header>
+<main id="main">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag">MforMathodology · Kahani Suno series · GE-192</span>
+      <span class="scribble">Management ki kahani, aap ki zubaan mein</span>
+      <h1>Organizational Management, <em>Kahani Suno</em> style</h1>
+      <p class="lead">Definitions ratne ki jagah, <b>ChaiCode Labs</b> ki kahani ke saath management seekhein: ek CS student team, ek campus carpool app, aur woh saare faislay jo har manager ko karne parte hain. Har concept pehle kahani, phir exam-ready English, phir chhoti misaal.</p>
+      <a class="resume" id="resume" href="chapter-1.html" hidden></a>
+      <div class="btn-row"><a class="btn" href="chapter-1.html">Start Chapter 1</a><a class="btn ghost" href="#chapters">See all 8 chapters</a></div>
+      <p style="margin:1.3rem 0 0"><span class="chip">2 credit hours (2,0)</span> <span class="chip">Made for CS undergraduates</span> <span class="chip">Progress saved on your device</span></p>
+    </div>
+    <div class="chat" aria-label="A sample scene from Chapter 1">
+      <span class="scene">Scene 1 · Lahore · hostel ka kamra · raat ke 2 baje</span>
+      <div class="bub r"><span class="av" style="background:var(--yellow)" aria-hidden="true">A</span><p><b>Aliya:</b> Sir, manager to wo hota hai jo meetings karta hai aur khud kaam nahi karta!</p></div>
+      <div class="bub"><span class="av" style="background:#f6c9c0" aria-hidden="true">Q</span><p><b>Qasim sahab:</b> Bilkul ghalat. Manager wo hota hai jis ki kamyabi doosron ke kaam se banti hai.</p></div>
+      <span class="arrow">phir aata hai exam-ready English ↓</span>
+      <div class="eng"><span class="lab">English · exam note</span><p style="margin:0"><b>Management</b> is the process of <b>planning, organizing, leading and controlling</b> an organization's resources to achieve its goals <b>efficiently and effectively</b>.</p></div>
+    </div>
+  </div>
+</section>
+<div class="stats" role="list" aria-label="Course at a glance">
+  <div role="listitem"><b>8</b><span>Chapters</span></div>
+  <div role="listitem"><b>2</b><span>Live now</span></div>
+  <div role="listitem"><b>4</b><span>Steps in every chapter</span></div>
+  <div role="listitem"><b>1 click</b><span>Story or Exam mode</span></div>
+</div>
+
+<section class="section" id="how">
+  <div class="wrap">
+    <span class="kicker">How it works</span>
+    <h2>Kahani pehle, formula baad mein</h2>
+    <p class="sub">Management ko theory ki tarah parhna boring hota hai. Isi liye har chapter ek scene se shuru hota hai jahan kuch ghalat hota hai. Phir hum poochte hain: <em>iska hal kya hai?</em> Wahin se concept paida hota hai.</p>
+    <ol class="steps" style="margin-top:1.6rem">
+      <li><b>Kahani Suno</b> ChaiCode Labs ke saath ek scene. Masla pehle dikhta hai, naam baad mein aata hai.</li>
+      <li><b>Concept in English</b> Exam-ready definition, list ya model, taake paper mein wohi likh saken jo sir se sunna ho.</li>
+      <li><b>Chhoti Misaal</b> Ek do jumlon ki misaal CS student ki zindagi se: sprint, code review, FYP, hackathon, freelancing.</li>
+      <li><b>Pause, Think, Quiz</b> Pehle khud sochein, phir answer kholein. Chapter ke aakhir mein quiz aur progress.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="section alt" id="modes">
+  <div class="wrap">
+    <span class="kicker">Do tareeqe, ek chapter</span>
+    <h2>Seekhna hai ya revise karna hai?</h2>
+    <p class="sub">Aap ka mode har page par yaad rakha jata hai. Kisi bhi waqt top bar se badal sakte hain.</p>
+    <div class="modes" style="margin-top:1.4rem">
+      <div class="mode story-m"><h3>Story Mode</h3><p>Poori Kahani, misalen aur handwritten notes. Naya chapter pehli baar parhne ke liye best.</p><button type="button" class="btn sm" data-setmode="story">Use Story Mode</button></div>
+      <div class="mode"><h3>Exam Mode</h3><p>Kahaniyan chhup jati hain; sirf concise English notes, tables aur quiz. Paper se pehle tez revision ke liye.</p><button type="button" class="btn sm line" data-setmode="exam">Use Exam Mode</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="cast">
+  <div class="wrap">
+    <span class="kicker">Meet the team</span>
+    <h2>ChaiCode Labs aur RahNuma</h2>
+    <p class="sub">Final-year CS students ki ek chhoti si startup. Unka product <b>RahNuma</b> hai: campus ke students ke liye carpool app. Saari kahaniyan aur misalen isi team ke gird ghoomti hain, is liye aap ko har chapter mein wohi chehre milenge. (Yeh sab characters aur numbers fictional hain.)</p>
+    <div class="cast" style="margin-top:1.6rem">
+      <div class="person"><div class="avatar" style="background:var(--yellow)">A</div><b>Aliya</b><small>Final-year CS. Code se pyar, lead banna majboori.</small></div>
+      <div class="person"><div class="avatar" style="background:#bfe3df">H</div><b>Hamza</b><small>Backend developer. Meetings se allergy.</small></div>
+      <div class="person"><div class="avatar" style="background:#ffd7a8">S</div><b>Sana</b><small>UI/UX designer. Pixel-perfect perfectionist.</small></div>
+      <div class="person"><div class="avatar" style="background:#e5d4f2">B</div><b>Bilal</b><small>QA tester. Bugs dhoondhta hai aur jokes bhi.</small></div>
+      <div class="person"><div class="avatar" style="background:#f6c9c0">Q</div><b>Qasim sahab</b><small>Mentor, software industry ka tajurba. Sawal poochta hai, jawab nahi deta.</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="chapters">
+  <div class="wrap">
+    <span class="kicker">Course map</span>
+    <h2>8 chapters, ek kahani</h2>
+    <p class="sub">Chapters aap ke course outline ke order mein hain. Pehle do chapters ab live hain; baqi agle steps mein aayenge.</p>
+    <div class="grid g4" style="margin-top:1.6rem"><a class="ccard" href="chapter-1.html" data-progress="1"><span class="no">01</span><h3>Managing and the Manager&#x27;s Job</h3><span class="hand" style="font-size:1.3rem;color:var(--orange-dark)">Kaam karna aur kaam karwana</span><p>The management process, kinds of managers, basic managerial roles and skills, and the nature of managerial work.</p><div class="foot"><span class="chip g">Open</span><span class="ptxt chip">Not started</span><span class="time">~50 min</span><div class="bar" role="presentation"><i></i></div></div></a><a class="ccard" href="chapter-2.html" data-progress="2"><span class="no">02</span><h3>The Environment and Culture of Management</h3><span class="hand" style="font-size:1.3rem;color:var(--orange-dark)">Mausam dekh kar nikalna</span><p>The external and internal environment, the organization&#x27;s cultures, and the organization-environment relationship.</p><div class="foot"><span class="chip g">Open</span><span class="ptxt chip">Not started</span><span class="time">~55 min</span><div class="bar" role="presentation"><i></i></div></div></a><div class="ccard soon"><span class="no">03</span><h3>Planning and Decision Making</h3><span class="hand" style="font-size:1.3rem;color:var(--orange-dark)">Faisla kaise karein</span><p>Decision making and the planning process, organizational goals and levels of planning, levels of strategy, rational and behavioral perspectives on decision making, group and team decision making.</p><div class="foot"><span class="chip y">Coming in the next step</span></div></div><div class="ccard soon"><span class="no">04</span><h3>The Organizing Process</h3><span class="hand" style="font-size:1.3rem;color:var(--orange-dark)">Team ka naqsha</span><p>Designing jobs, grouping jobs, establishing reporting relationships, distributing authority and coordinating activities.</p><div class="foot"><span class="chip y">Coming in the next step</span></div></div><div class="ccard soon"><span class="no">05</span><h3>Managing Change and Innovation</h3><span class="hand" style="font-size:1.3rem;color:var(--orange-dark)">Badalna sab ko mushkil lagta hai</span><p>Forces for change, steps in the change process, understanding and overcoming resistance to change, and the innovation process.</p><div class="foot"><span class="chip y">Coming in the next step</span></div></div><div class="ccard soon"><span class="no">06</span><h3>Leadership and Influence Process</h3><span class="hand" style="font-size:1.3rem;color:var(--orange-dark)">Lead karna, hukm dena nahi</span><p>Different approaches to leadership and political behavior in organizations.</p><div class="foot"><span class="chip y">Coming in the next step</span></div></div><div class="ccard soon"><span class="no">07</span><h3>The Controlling Process</h3><span class="hand" style="font-size:1.3rem;color:var(--orange-dark)">Kaam theek chal raha hai?</span><p>The purpose of control, steps in the control process; operational, structural and strategic control; managing total quality and productivity.</p><div class="foot"><span class="chip y">Coming in the next step</span></div></div><div class="ccard soon"><span class="no">08</span><h3>The Ethical and Social Environment</h3><span class="hand" style="font-size:1.3rem;color:var(--orange-dark)">Sahi aur ghalat ka sawal</span><p>Individual ethics in organizations, emerging ethical issues, social responsibility and organizations.</p><div class="foot"><span class="chip y">Coming in the next step</span></div></div></div>
+  </div>
+</section>
+
+<section class="section" id="why">
+  <div class="wrap">
+    <span class="kicker">CS students ke liye kyun?</span>
+    <h2>Code likhna pehli skill hai, team chalana doosri</h2>
+    <div class="grid g3" style="margin-top:1rem">
+      <div class="card"><h3 style="font-size:1.1rem">Aap ki agli promotion</h3><p style="margin:.5rem 0 0">Aksar engineers kuch saal baad team lead ban jate hain. Wahan technical skill ke saath planning, communication aur decision making chahiye hoti hai.</p></div>
+      <div class="card"><h3 style="font-size:1.1rem">Startup aik mini organisation</h3><p style="margin:.5rem 0 0">Hackathon team, FYP group ya freelance project: sab mein goals, roles, resources aur control ka masla hota hai. Yehi management hai.</p></div>
+      <div class="card"><h3 style="font-size:1.1rem">Har system kisi idare ke liye</h3><p style="margin:.5rem 0 0">Jo software aap banate hain wo kisi organisation ki zaroorat poori karta hai. Idara samajhna aap ko behtar engineer banata hai.</p></div>
+    </div>
+    <p class="note" style="margin-top:1rem">Technical skill tumhara y-intercept hai; seekhne ki raftaar tumhara slope. Management slope barhata hai.</p>
+  </div>
+</section>
+
+<section class="section alt" id="about">
+  <div class="wrap">
+    <span class="kicker">Course info</span>
+    <h2>GE-192 at a glance</h2>
+    <div class="grid g2" style="margin-top:1rem;align-items:start">
+      <div class="tbl"><table class="kv"><tbody>
+        <tr><th>Code</th><td><b>GE-192</b></td></tr>
+        <tr><th>Credit hours</th><td>2 (2,0)</td></tr>
+        <tr><th>Category</th><td>General Education</td></tr>
+        <tr><th>Prerequisite</th><td>None</td></tr>
+        <tr><th>Co-requisite</th><td>None</td></tr>
+        <tr><th>Follow-up</th><td>None</td></tr>
+      </tbody></table></div>
+      <div class="card"><h3 style="font-size:1.1rem;margin-bottom:.5rem">Course introduction</h3><p style="font-size:.95rem;margin:0">This course is designed to provide a comprehensive overview of organizational management. It covers the diverse roles of managers, the crucial interplay between an organization's mission, its goals, and its detailed objectives, and the impact of both internal and external environmental factors on organizations and how they strategize in response. Students will gain empirical insights into organizational processes, behaviors, and their foundational theories. Emphasis will be placed on honing critical thinking, particularly in addressing ethical dilemmas, global perspectives, and diversity within management functions. Finally, this course sheds light on the intricacies of organizational design and structural challenges, providing a holistic grasp of management dynamics.</p></div>
+    </div>
+    <h3 style="margin:1.6rem 0 .6rem">Course Learning Outcomes</h3>
+    <div class="tbl"><table class="cmp"><thead><tr><th>CLO</th><th>At the end of the course, students will be able to</th><th>BT level</th><th>PLO</th></tr></thead><tbody>
+      <tr><td>CLO1</td><td>Understand and apply management principles and concepts as they apply to business situations.</td><td>C2 (Understand)</td><td>1, 3, 6, 7, 9, 10</td></tr>
+      <tr><td>CLO2</td><td>Understand the role of management in making business decisions.</td><td>C2 (Understand)</td><td>1, 3, 6, 7, 9, 10</td></tr>
+      <tr><td>CLO3</td><td>Understand efficiently and effectively working in any kind of organization.</td><td>C2 (Understand)</td><td>1, 3, 6, 7, 9, 10</td></tr>
+    </tbody></table></div>
+    <p class="small" style="margin-top:.8rem">The course title was not visible in the outline image provided, so this site uses the descriptive name "Organizational Management". The chapter titles match the course description. Confirm the prescribed textbook with your instructor.</p>
+  </div>
+</section>
+
+<section class="section" id="plan">
+  <div class="wrap">
+    <span class="kicker">Study plan</span>
+    <h2>Suggested pace</h2>
+    <p class="sub">A 2-credit-hour course usually meets about 2 hours a week. One chapter every two weeks fits a 16-week semester. This is a suggestion; follow your instructor's schedule first.</p>
+    <div class="tbl" style="margin-top:1rem"><table class="cmp" style="min-width:520px"><thead><tr><th>Weeks</th><th>Chapter</th><th>Quick routine</th></tr></thead><tbody>
+      <tr><td>1-2</td><td>Chapter 1: Managing and the Manager's Job</td><td>Read the story, note the English summaries, do the quiz</td></tr>
+      <tr><td>3-4</td><td>Chapter 2: The Environment and Culture of Management</td><td>Same routine, then try the culture mini-game</td></tr>
+      <tr><td>5-6</td><td>Chapter 3: Planning and Decision Making</td><td>Coming in the next step</td></tr>
+      <tr><td>7-8</td><td>Chapter 4: The Organizing Process</td><td>Coming in the next step</td></tr>
+      <tr><td>9-10</td><td>Chapter 5: Managing Change and Innovation</td><td>Coming in a later step</td></tr>
+      <tr><td>11-12</td><td>Chapter 6: Leadership and Influence Process</td><td>Coming in a later step</td></tr>
+      <tr><td>13-14</td><td>Chapter 7: The Controlling Process</td><td>Coming in a later step</td></tr>
+      <tr><td>15-16</td><td>Chapter 8: The Ethical and Social Environment</td><td>Coming in a later step</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<section class="section alt faq" id="faq">
+  <div class="wrap">
+    <span class="kicker">Sawal jawab</span>
+    <h2>Aksar poochhe jane wale sawal</h2>
+    <div style="margin-top:1.4rem;max-width:760px">
+      <details><summary>Mera progress kahan save hota hai?</summary><p>Aap ke apne browser mein, is device par. Koi account nahi chahiye. Doosre phone ya laptop par progress alag hoga, aur browser data clear karne par reset ho jayega.</p></details>
+      <details><summary>Quiz mein pass hone ke liye kitne marks chahiye?</summary><p>Chapter quiz mein 60% chahiye taake chapter passed count ho. Options har attempt par shuffle hote hain.</p></details>
+      <details><summary>Exam Mode mein kya chhup jata hai?</summary><p>Kahani wale scenes, handwritten misalen aur scribbles. English notes, tables aur quiz saamne rehte hain.</p></details>
+      <details><summary>Baqi chapters kab aayenge?</summary><p>Chapters 3 aur 4 agle step mein, phir 5 aur 6, phir 7 aur 8 ke saath revision page. Tareekh abhi tay nahi hai.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="card" style="background:var(--yellow);text-align:center;box-shadow:6px 6px 0 var(--orange)">
+      <h2 style="font-size:clamp(1.5rem,3.4vw,2.1rem)">Chai bana lein. Kahani shuru karte hain.</h2>
+      <p style="margin:.5rem 0 1.1rem">Pehla chapter lagbhag 50 minute ka hai.</p>
+      <a class="btn" style="background:var(--teal-900);color:var(--yellow);box-shadow:4px 4px 0 var(--orange)" href="chapter-1.html">Start Chapter 1</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer"><div class="wrap fg">
+<div><h4>MforMathodology</h4><p>Intuition before formalism, stories before definitions. This is the <b>Kahani Suno</b> edition of the GE-192 management course for CS undergraduates.</p>
+<p class="small" style="color:#9fc3c1">Educational material. Chapter titles follow your course outline; confirm the prescribed textbook and any examples with your instructor. The ChaiCode Labs characters and numbers in stories are fictional.</p></div>
+<div><h4>Chapters live</h4><ul><li><a href="chapter-1.html">Chapter 1: Managing and the Manager&#x27;s Job</a></li><li><a href="chapter-2.html">Chapter 2: The Environment and Culture of Management</a></li></ul></div>
+<div><h4>Quick links</h4><ul><li><a href="index.html">Home</a></li><li><a href="index.html#chapters">All chapters</a></li><li><a href="index.html#about">Course info and CLOs</a></li></ul></div>
+</div></footer>
+<script>/* MforMathodology · Kahani Suno · Management (GE-192): shared behaviour */
+(function () {
+  'use strict';
+  var KEY = 'mfm.ge192.v1';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  var S = (function () {
+    try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && o.v === 1) return o; } catch (e) { /* storage blocked */ }
+    return { v: 1, ch: {}, mode: 'story' };
+  })();
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } }
+  function chData(n) { S.ch[n] = S.ch[n] || { visited: false, best: 0, last: 0, attempts: 0 }; return S.ch[n]; }
+  function chPct(n) { var c = S.ch[n]; if (!c) return 0; return Math.round((c.visited ? 10 : 0) + c.best * 0.9); }
+
+  /* ---------- header / nav / mode ---------- */
+  function initChrome() {
+    var mb = $('.menubtn'), nav = $('.nav');
+    if (mb && nav) mb.addEventListener('click', function () { var o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', String(o)); });
+    document.body.setAttribute('data-mode', S.mode || 'story');
+    var m = $('#modebtn');
+    if (m) {
+      var paint = function () { var ex = document.body.getAttribute('data-mode') === 'exam'; m.setAttribute('aria-pressed', String(ex)); m.textContent = ex ? 'EXAM MODE: ON' : 'STORY MODE'; };
+      paint();
+      m.addEventListener('click', function () { var ex = document.body.getAttribute('data-mode') === 'exam'; S.mode = ex ? 'story' : 'exam'; document.body.setAttribute('data-mode', S.mode); save(); paint(); });
+    }
+    $$('[data-setmode]').forEach(function (b) {
+      b.addEventListener('click', function () { S.mode = b.getAttribute('data-setmode'); document.body.setAttribute('data-mode', S.mode); save(); if (m) { m.setAttribute('aria-pressed', String(S.mode === 'exam')); m.textContent = S.mode === 'exam' ? 'EXAM MODE: ON' : 'STORY MODE'; } b.textContent = S.mode === 'exam' ? 'Exam Mode is on' : 'Story Mode is on'; });
+    });
+    var nv = $('.nav');
+    if (nv && m) {
+      var tot = 0; for (var i = 1; i <= 8; i++) tot += chPct(i);
+      var pill = document.createElement('span'); pill.className = 'mypro'; pill.id = 'mypro';
+      pill.title = 'Your progress across all 8 chapters (saved on this device)';
+      pill.textContent = 'Course ' + Math.round(tot / 8) + '%';
+      nv.insertBefore(pill, m);
+    }
+    var sb = $('.scrollbar');
+    if (sb) {
+      var upd = function () { var h = document.documentElement; var max = h.scrollHeight - h.clientHeight; sb.style.width = (max > 0 ? Math.min(100, h.scrollTop / max * 100) : 0) + '%'; };
+      window.addEventListener('scroll', upd, { passive: true }); upd();
+    }
+  }
+
+  /* ---------- keyboard access for wide tables ---------- */
+  function initTables() {
+    var set = function () {
+      $$('.tbl').forEach(function (t) {
+        if (t.scrollWidth > t.clientWidth + 1) { t.setAttribute('tabindex', '0'); t.setAttribute('role', 'region'); t.setAttribute('aria-label', 'Table, scrolls sideways'); }
+        else { t.removeAttribute('tabindex'); t.removeAttribute('role'); t.removeAttribute('aria-label'); }
+      });
+    };
+    set(); window.addEventListener('resize', set);
+  }
+
+  /* ---------- toc highlight ---------- */
+  function initToc() {
+    var links = $$('.toc a'); if (!links.length || !('IntersectionObserver' in window)) return;
+    var map = {}; links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { links.forEach(function (l) { l.classList.remove('on'); }); var a = map[e.target.id]; if (a) { a.classList.add('on'); var bx = a.parentNode; if (bx.scrollWidth > bx.clientWidth + 4 && getComputedStyle(bx).display === 'flex') bx.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' }); } } });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+  }
+
+  /* ---------- small widgets ---------- */
+  function initWidgets() {
+    document.addEventListener('click', function (e) {
+      var r = e.target.closest('.think .reveal');
+      if (r) { var box = r.closest('.think'); var open = box.classList.toggle('open'); r.textContent = open ? 'Hide answer' : 'Show answer'; r.setAttribute('aria-expanded', String(open)); }
+      var f = e.target.closest('.flip');
+      if (f) f.setAttribute('aria-pressed', String(f.getAttribute('aria-pressed') !== 'true'));
+    });
+    $$('[data-tabs]').forEach(function (box) {
+      var tabs = $$('[role=tab]', box), panels = $$('[role=tabpanel]', box);
+      function pick(id) {
+        tabs.forEach(function (t) { t.setAttribute('aria-selected', String(t.dataset.tab === id)); });
+        panels.forEach(function (p) { p.hidden = p.dataset.panel !== id; });
+        box.dispatchEvent(new CustomEvent('tabchange', { detail: id }));
+      }
+      tabs.forEach(function (t) { t.addEventListener('click', function () { pick(t.dataset.tab); }); });
+      if (tabs[0]) pick(tabs[0].dataset.tab);
+    });
+  }
+
+  /* ---------- mini one-at-a-time quiz (instant feedback) ---------- */
+  function mini(host, items, opts) {
+    opts = opts || {};
+    var i = 0, correct = 0;
+    function draw() {
+      if (i >= items.length) {
+        host.innerHTML = '<div class="out"><b>Score: ' + correct + ' / ' + items.length + '</b><p style="margin:.3rem 0 .6rem">' + esc(opts.done || 'Well done!') + '</p><button type="button" class="btn sm line" data-again>Try again</button></div>';
+        $('[data-again]', host).addEventListener('click', function () { i = 0; correct = 0; draw(); });
+        return;
+      }
+      var it = items[i];
+      var order = shuffle(it.o.map(function (_, k) { return k; }));
+      host.innerHTML = '<div class="qq mini"><p class="qt">' + (i + 1) + '/' + items.length + '. ' + esc(it.q) + '</p>' + order.map(function (k) { return '<button type="button" class="opt" data-k="' + k + '">' + esc(it.o[k]) + '</button>'; }).join('') + '<div class="feedback" hidden></div></div>';
+      $$('.opt', host).forEach(function (b) {
+        b.addEventListener('click', function () {
+          var k = Number(b.dataset.k), ok = k === it.a;
+          if (ok) correct++;
+          $$('.opt', host).forEach(function (x) { x.disabled = true; if (Number(x.dataset.k) === it.a) x.classList.add('right'); });
+          if (!ok) b.classList.add('wrong');
+          var fb = $('.feedback', host); fb.hidden = false;
+          fb.innerHTML = '<b>' + (ok ? 'Sahi!' : 'Not quite.') + '</b> ' + esc(it.why) + '<div style="margin-top:.5rem"><button type="button" class="btn sm" data-next>' + (i + 1 < items.length ? 'Next' : 'See score') + '</button></div>';
+          $('[data-next]', host).addEventListener('click', function () { i++; draw(); });
+        });
+      });
+    }
+    draw();
+  }
+
+  /* ---------- full chapter quiz ---------- */
+  function quiz(hostId, chNo, items) {
+    var host = document.getElementById(hostId); if (!host) return;
+    var run = null;
+    function view() {
+      var d = chData(chNo);
+      if (!run) {
+        host.innerHTML = '<span class="kicker">Chapter quiz</span><h3 style="margin:0 0 .4rem">Test yourself: ' + items.length + ' questions</h3><p>Options shuffle every attempt. You need 60% to count the chapter as passed.</p>' +
+          (d.attempts ? '<p><b>Best:</b> ' + d.best + '% &nbsp; <b>Last:</b> ' + d.last + '% &nbsp; <b>Attempts:</b> ' + d.attempts + '</p>' : '') +
+          '<button type="button" class="btn" data-start>' + (d.attempts ? 'Retake quiz' : 'Start quiz') + '</button>';
+        $('[data-start]', host).addEventListener('click', function () {
+          run = { done: false, list: shuffle(items.map(function (_, k) { return k; })).map(function (qi) { return { qi: qi, order: shuffle(items[qi].o.map(function (_, k) { return k; })), pick: null }; }) };
+          view();
+        });
+        return;
+      }
+      if (!run.done) {
+        host.innerHTML = '<span class="kicker">Quiz in progress</span>' + run.list.map(function (it, n) {
+          var q = items[it.qi];
+          return '<div class="qq"><p class="qt">' + (n + 1) + '. ' + esc(q.q) + '</p>' + it.order.map(function (k) { return '<label class="qopt"><input type="radio" name="q' + n + '" value="' + k + '"><span>' + esc(q.o[k]) + '</span></label>'; }).join('') + '</div>';
+        }).join('') + '<div class="btn-row"><button type="button" class="btn" data-submit>Submit answers</button><button type="button" class="btn line" data-cancel>Cancel</button></div>';
+        $('[data-cancel]', host).addEventListener('click', function () { run = null; view(); });
+        $('[data-submit]', host).addEventListener('click', function () {
+          var score = 0;
+          run.list.forEach(function (it, n) { var c = $('input[name="q' + n + '"]:checked', host); it.pick = c ? Number(c.value) : null; if (it.pick === items[it.qi].a) score++; });
+          run.score = score; run.done = true;
+          var pct = Math.round(score / run.list.length * 100);
+          var dd = chData(chNo); dd.best = Math.max(dd.best, pct); dd.last = pct; dd.attempts++; dd.visited = true; save();
+          view(); host.scrollIntoView({ block: 'start' });
+        });
+        return;
+      }
+      var pct = Math.round(run.score / run.list.length * 100);
+      host.innerHTML = '<span class="kicker">Result</span><div class="score">' + run.score + ' / ' + run.list.length + ' (' + pct + '%)</div><div class="pbar"><i style="width:' + pct + '%"></i></div>' +
+        '<p>' + (pct >= 80 ? 'Shabash! You are strong in this chapter.' : pct >= 60 ? 'Pass. Read the explanations below to lock it in.' : 'Not yet. Re-read the story sections and try again.') + '</p>' +
+        run.list.map(function (it, n) {
+          var q = items[it.qi], ok = it.pick === q.a;
+          return '<div class="qq ' + (ok ? 'ok' : 'bad') + '"><p class="qt">' + (n + 1) + '. ' + esc(q.q) + '</p><p style="margin:0">Your answer: <b>' + (it.pick === null ? 'not answered' : esc(q.o[it.pick])) + '</b> ' + (ok ? '✓' : '✗') + (ok ? '' : '<br>Correct: <b>' + esc(q.o[q.a]) + '</b>') + '</p><p style="margin:.4rem 0 0;font-size:.9rem">' + esc(q.why) + (q.wu ? ' <em style="color:var(--teal-700)">' + esc(q.wu) + '</em>' : '') + '</p></div>';
+        }).join('') + '<button type="button" class="btn" data-start>Retake quiz</button>';
+      $('[data-start]', host).addEventListener('click', function () {
+        run = { done: false, list: shuffle(items.map(function (_, k) { return k; })).map(function (qi) { return { qi: qi, order: shuffle(items[qi].o.map(function (_, k) { return k; })), pick: null }; }) };
+        view();
+      });
+    }
+    view();
+  }
+
+  /* ---------- progress on cards ---------- */
+  function paintProgress() {
+    $$('[data-progress]').forEach(function (el) {
+      var n = el.getAttribute('data-progress'); var p = chPct(n); var c = S.ch[n];
+      var bar = $('.bar i', el); if (bar) bar.style.width = p + '%';
+      var tx = $('.ptxt', el); if (tx) tx.textContent = c ? (c.attempts ? 'Quiz best ' + c.best + '%' : 'Started') : 'Not started';
+    });
+  }
+
+  function init() {
+    initChrome(); initToc(); initWidgets(); initTables();
+    var ch = document.body.getAttribute('data-chapter');
+    if (ch) { var d = chData(ch); d.visited = true; save(); }
+    paintProgress(); initResume(); initReveal();
+  }
+
+  /* ---------- resume where you left off (home) ---------- */
+  function initResume() {
+    var box = $('#resume'); if (!box) return;
+    var best = 0; for (var i = 1; i <= 8; i++) { var c = S.ch[i]; if (c && c.visited) best = i; }
+    if (!best) return;
+    var t = $('#chapters [data-progress="' + best + '"] h3');
+    box.href = 'chapter-' + best + '.html';
+    box.innerHTML = '<span><small>Welcome back</small><b>Continue: Chapter ' + best + (t ? ' · ' + esc(t.textContent) : '') + '</b></span><span class="go">Resume →</span>';
+    box.hidden = false;
+  }
+
+  /* ---------- gentle reveal on scroll ---------- */
+  function initReveal() {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var els = $$('.ccard, .person, .steps li, .mode, .stats div, .faq details, .section .card');
+    if (!els.length) return;
+    document.documentElement.classList.add('js');
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { var t = e.target; t.classList.add('in'); io.unobserve(t); setTimeout(function () { t.classList.remove('rv', 'in'); t.style.transitionDelay = ''; }, 1000); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function (el, k) { el.classList.add('rv'); el.style.transitionDelay = (k % 4) * 60 + 'ms'; io.observe(el); });
+  }
+  window.MFM = { quiz: quiz, mini: mini, esc: esc, shuffle: shuffle, state: function () { return S; } };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+
+</body>
+</html>
