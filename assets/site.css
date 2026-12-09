@@ -340,3 +340,65 @@ body[data-mode="story"] .exam-only { display: none !important; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } .js .rv { opacity: 1; transform: none; } }
 @media print { .site-header, .toc, .btn, .site-footer, .modebtn { display: none !important; } body { background: #fff; } .chapter { display: block; } .story { background: #fff; color: #000; border: 1px solid #000; box-shadow: none; } .story p { color: #000; } .js .rv { opacity: 1; transform: none; } }
+
+/* ---------- hub (all courses) ---------- */
+.hub-hero .hero-grid { align-items: center; }
+.shelf { position: relative; min-height: 330px; }
+.shelf .tile { position: absolute; width: min(100%, 330px); border: var(--bd); border-radius: 18px; padding: 1rem 1.1rem; box-shadow: 6px 6px 0 var(--orange); }
+.shelf .t1 { background: var(--paper); color: var(--ink); left: 0; top: 0; transform: rotate(-2.5deg); }
+.shelf .t2 { background: #f5f0fc; color: #28233a; right: 0; bottom: 0; transform: rotate(2deg); box-shadow: 6px 6px 0 var(--yellow); }
+.shelf .tile small { font: 700 .66rem var(--mono); letter-spacing: .08em; text-transform: uppercase; display: block; margin-bottom: .35rem; }
+.shelf .t1 small { color: var(--orange-dark); }
+.shelf .t2 small { color: #6344a3; }
+.shelf .tile p { margin: 0; font-size: .92rem; line-height: 1.5; }
+.shelf .t1 p { font-family: var(--serif); font-weight: 600; font-size: 1rem; }
+.shelf pre { margin: .2rem 0 0; font: 500 .88rem/1.6 var(--mono); color: #28233a; }
+.shelf pre b { color: #6344a3; font-weight: 700; }
+.filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.2rem 0 1.6rem; }
+.filters button { border: var(--bd); background: #fff; color: var(--teal-900); font-weight: 700; font-size: .86rem; padding: .42rem .95rem; border-radius: 999px; box-shadow: 2px 2px 0 var(--teal-900); }
+.filters button:active { transform: translate(2px, 2px); box-shadow: none; }
+.filters button[aria-pressed="true"] { background: var(--teal-900); color: var(--yellow); }
+.courses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem; }
+.course { position: relative; display: flex; flex-direction: column; background: var(--paper); border: var(--bd); border-radius: 20px; box-shadow: var(--hs-lg); overflow: hidden; transition: transform .1s, box-shadow .1s; }
+.course:hover { transform: translate(-2px, -2px); box-shadow: 9px 9px 0 var(--orange); }
+.course[hidden] { display: none; }
+.course .top { padding: 1.1rem 1.3rem; border-bottom: var(--bd); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.course .code { font: 800 clamp(1.7rem, 4vw, 2.3rem) var(--serif); line-height: 1; }
+.course .st { font: 700 .66rem var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: .28rem .65rem; border-radius: 999px; border: 2px solid currentColor; white-space: nowrap; }
+.course.c-ge .top { background: var(--yellow); color: var(--teal-900); }
+.course.c-arch .top { background: #ede7f8; color: #28233a; }
+.course.c-arch .code { font-family: var(--mono); font-weight: 800; letter-spacing: -.02em; }
+.course.c-arch .code span { color: #6344a3; }
+.course .body { padding: 1.2rem 1.3rem 1.4rem; display: flex; flex-direction: column; gap: .6rem; flex: 1; }
+.course h3 { font-size: 1.45rem; }
+.course h3 a { color: var(--teal-900); text-decoration: none; }
+.course h3 a::after { content: ""; position: absolute; inset: 0; }
+.course h3 a:focus-visible { outline: 3px solid var(--orange); outline-offset: -4px; border-radius: 18px; }
+.course .tagline { font: 700 1.35rem var(--hand); color: var(--orange-dark); margin: -.2rem 0 0; }
+.course p { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.6; }
+.course dl { margin: .2rem 0 0; display: grid; grid-template-columns: auto 1fr; gap: .25rem .9rem; font-size: .88rem; }
+.course dt { font: 600 .66rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-top: .2rem; }
+.course dd { margin: 0; color: var(--ink); }
+.course .cfoot { margin-top: auto; padding-top: .9rem; display: flex; align-items: center; gap: .9rem; flex-wrap: wrap; }
+.course .cfoot .bar { height: 10px; border-radius: 999px; background: #fff; border: 2px solid var(--teal-900); overflow: hidden; flex: 1 1 120px; min-width: 100px; }
+.course .cfoot .bar i { display: block; height: 100%; width: 0; background: var(--orange); transition: width .6s; }
+.course .cfoot .btn { position: relative; z-index: 2; }
+.course.soon { border-style: dashed; box-shadow: none; background: #f6efdd; justify-content: center; align-items: center; text-align: center; padding: 2rem 1.4rem; min-height: 260px; }
+.course.soon:hover { transform: none; box-shadow: none; }
+.course.soon .plus { width: 64px; height: 64px; border: 2px dashed var(--muted); border-radius: 50%; display: grid; place-items: center; font: 800 2rem var(--serif); color: var(--muted); margin-bottom: .8rem; }
+.pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.3rem; margin-top: 1.5rem; }
+.about-card { display: grid; grid-template-columns: auto 1fr; gap: 1.4rem; align-items: center; }
+.about-card .avatar { width: 84px; height: 84px; font-size: 2.2rem; margin: 0; background: var(--yellow); }
+@media (max-width: 980px) { .shelf { min-height: 300px; margin-top: .5rem; } .pillars { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) { .courses { grid-template-columns: minmax(0, 1fr); } .shelf .tile { position: relative; width: 100%; transform: none !important; margin-bottom: 1rem; } .shelf { min-height: 0; } .about-card { grid-template-columns: minmax(0, 1fr); } }
+/* Pakistan Studies card + tile */
+.shelf .t3 { background: #e3f4ea; color: #0a3d2a; left: 12%; bottom: -34px; transform: rotate(-2deg); box-shadow: 6px 6px 0 var(--orange); width: 210px; }
+.shelf .t3 small { color: #0f5c3a; }
+.shelf .t3 p { font-family: "PkNaskh", "Noto Naskh Arabic", serif; line-height: 1.9; margin: .3rem 0 0; }
+.course.c-pak .top { background: #e3f4ea; color: #0a3d2a; }
+.course.c-pak .code { font-family: var(--mono); font-weight: 800; letter-spacing: -.02em; }
+.course.c-pak .code span { color: #0f5c3a; margin-left: .35rem; }
+@media (max-width: 720px) { .shelf .t3 { display: none; } }
+.shelf { min-height: 430px; }
+.shelf .t2 { bottom: 120px; }
+.shelf .t3 { left: auto; right: 0; bottom: 0; width: min(100%, 300px); }
