@@ -13,7 +13,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap hdr">
 <a class="brand" href="index.html"><span class="mark" aria-hidden="true">M</span><span><b>MforMathodology</b><small>Courses</small></span></a>
-<nav class="nav" aria-label="Main"><a href="index.html" aria-current="page">All courses</a><a href="#courses">Browse</a><a href="ge192/index.html">GE-192</a><a href="arch8086/index.html">ARCH8086</a><a href="pakstudies/index.html">Pak Studies</a><a href="#about">About</a></nav>
+<nav class="nav" aria-label="Main"><a href="index.html" aria-current="page">All courses</a><a href="#courses">Browse</a><a href="ge192/index.html">GE-192</a><a href="arch8086/index.html">ARCH8086</a><a href="pakstudies/index.html">Pak Studies</a><a href="dbsql/index.html">Database &amp; SQL</a><a href="#about">About</a></nav>
 <button type="button" class="menubtn" aria-expanded="false" aria-label="Menu">Menu</button>
 </div><div class="scrollbar" aria-hidden="true"></div></header>
 <main id="main">
@@ -95,6 +95,21 @@
         </div>
       </article>
 
+      <article class="course c-arch c-db" data-subject="cs">
+        <div class="top"><span class="code">DB<span>SQL</span></span><span class="st">Live · 7 steps</span></div>
+        <div class="body">
+          <h3><a href="dbsql/index.html">Database &amp; SQL</a></h3>
+          <p class="tagline">Kahani Suno style: samjho, phir query likho</p>
+          <p>An introduction to relational databases and SQL with MySQL: create tables, insert and update data, and query it with WHERE, LIKE, IN, BETWEEN and ORDER BY. Every idea comes with a Roman Urdu explanation, a worked example and its output.</p>
+          <dl>
+            <dt>Format</dt><dd>7 steps with flip cards, detail boxes, a live query playground and an 8-question quiz</dd>
+            <dt>Language</dt><dd>Roman Urdu explanations, SQL in English</dd>
+            <dt>Scope</dt><dd>Introductory level, based on the Class XI Informatics Practices SQL chapter (NCERT)</dd>
+          </dl>
+          <div class="cfoot"><div class="bar" role="presentation"><i id="dbBar"></i></div><span class="chip" id="dbTxt">Not started</span><a class="btn sm" id="dbCta" href="dbsql/index.html">Open course →</a></div>
+        </div>
+      </article>
+
       <div class="course soon" data-subject="all-only">
         <div class="plus" aria-hidden="true">+</div>
         <h3 style="font-size:1.25rem">More courses will appear here</h3>
@@ -111,7 +126,7 @@
     <div class="pillars">
       <div class="card"><h3 style="font-size:1.15rem;margin-bottom:.4rem">One course, one page</h3><p style="margin:0">Each course lives in its own space with its own chapters, tools and navigation. An "All courses" link on every page brings you back here.</p></div>
       <div class="card"><h3 style="font-size:1.15rem;margin-bottom:.4rem">Learn by doing</h3><p style="margin:0">Quizzes, mini-games, calculators and a CPU sandbox: you try the idea before you memorise it.</p></div>
-      <div class="card"><h3 style="font-size:1.15rem;margin-bottom:.4rem">Pick up where you left off</h3><p style="margin:0">GE-192 remembers your progress on this device, with no account needed. Clearing your browser data resets it.</p></div>
+      <div class="card"><h3 style="font-size:1.15rem;margin-bottom:.4rem">Pick up where you left off</h3><p style="margin:0">GE-192, Pakistan Studies and Database &amp; SQL remember your progress on this device, with no account needed. Clearing your browser data resets it.</p></div>
     </div>
   </div>
 </section>
@@ -133,7 +148,7 @@
 <footer class="site-footer"><div class="wrap fg">
 <div><h4>MforMathodology</h4><p>Intuition before formalism, stories before definitions.</p>
 <p class="small">Educational material. Check the prescribed textbook and any examples with your instructor. The ChaiCode Labs characters and numbers in the GE-192 stories are fictional.</p></div>
-<div><h4>Courses</h4><ul><li><a href="ge192/index.html">GE-192 Organizational Management</a></li><li><a href="arch8086/index.html">ARCH8086 Assembly Studio</a></li><li><a href="pakstudies/index.html">Pakistan Studies</a></li></ul></div>
+<div><h4>Courses</h4><ul><li><a href="ge192/index.html">GE-192 Organizational Management</a></li><li><a href="arch8086/index.html">ARCH8086 Assembly Studio</a></li><li><a href="pakstudies/index.html">Pakistan Studies</a></li><li><a href="dbsql/index.html">Database &amp; SQL</a></li></ul></div>
 <div><h4>Quick links</h4><ul><li><a href="#courses">Browse courses</a></li><li><a href="#about">About</a></li></ul></div>
 </div></footer>
 <script src="assets/site.js"></script>
@@ -169,6 +184,15 @@
       document.getElementById('pkBar').style.width = pp + '%';
       document.getElementById('pkTxt').textContent = pp + '% of Chapter 2';
       document.getElementById('pkCta').textContent = 'Continue →';
+    }
+  } catch (e) { /* ignore */ }
+  try {
+    var d = JSON.parse(localStorage.getItem('mfm.sql.v1') || 'null');
+    if (d && d.v === 1 && d.seen && d.seen.length > 1) {
+      var dp = Math.min(100, Math.round(d.seen.length / 7 * 100));
+      document.getElementById('dbBar').style.width = dp + '%';
+      document.getElementById('dbTxt').textContent = dp + '% of the course';
+      document.getElementById('dbCta').textContent = 'Continue →';
     }
   } catch (e) { /* ignore */ }
 })();
