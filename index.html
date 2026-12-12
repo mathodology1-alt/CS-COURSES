@@ -1,201 +1,382 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ur-Latn">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#04363A">
-<title>MforMathodology | Courses</title>
-<meta name="description" content="MforMathodology courses for university students: interactive study spaces where the idea lands first, then the formula or the syntax.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&family=JetBrains+Mono:wght@500;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<title>Database & SQL — Kahani Suno | MforMathodology</title>
+<style>
+:root{--bg:#fff8ee;--card:#ffffff;--ink:#2b2a33;--mute:#6b6878;--teal:#0f9d8f;--tealS:#d9f5f1;--coral:#ff7a59;--coralS:#ffe6df;--sun:#ffc93c;--sunS:#fff3c9;--line:#eadfce;--code:#fdf6e3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS","Segoe UI",Verdana,sans-serif;line-height:1.65;background-image:radial-gradient(#f3e6cf 1.2px,transparent 1.2px);background-size:22px 22px}
+header{padding:34px 20px 22px;text-align:center}
+.badge{display:inline-block;background:var(--sunS);border:2px dashed var(--sun);padding:4px 14px;border-radius:30px;font-size:.8rem;font-weight:700}
+h1{font-family:Georgia,"Palatino Linotype",serif;font-size:clamp(1.9rem,5vw,3rem);margin:12px 0 6px;line-height:1.15}
+h1 span{background:linear-gradient(transparent 60%,var(--sun) 60%)}
+.sub{color:var(--mute);max-width:620px;margin:0 auto}
+.slope{max-width:560px;margin:14px auto 0;font-size:.9rem;background:var(--tealS);border-radius:14px;padding:8px 14px}
+nav{position:sticky;top:0;z-index:5;background:#fff8eeee;backdrop-filter:blur(6px);padding:10px 12px;border-bottom:2px solid var(--line)}
+.steps{display:flex;gap:8px;overflow-x:auto;max-width:980px;margin:auto;padding-bottom:4px}
+.steps button{flex:none;border:2px solid var(--line);background:var(--card);border-radius:30px;padding:7px 14px;font:inherit;font-size:.85rem;cursor:pointer;font-weight:700;color:var(--mute)}
+.steps button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.steps button.done:not(.on){border-color:var(--teal);color:var(--teal)}
+.bar{max-width:980px;margin:8px auto 0;height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--sun));transition:width .4s}
+main{max-width:980px;margin:22px auto;padding:0 14px}
+section{display:none;animation:pop .35s}
+section.on{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px 22px;margin-bottom:18px;box-shadow:5px 5px 0 var(--line)}
+h2{font-family:Georgia,serif;margin:0 0 8px;font-size:1.6rem}
+h3{margin:14px 0 6px;color:var(--teal)}
+.story{background:var(--coralS);border-left:6px solid var(--coral);border-radius:14px;padding:12px 16px;margin:12px 0}
+.tip{background:var(--sunS);border-left:6px solid var(--sun);border-radius:14px;padding:10px 16px;margin:12px 0}
+.warn{background:#ffe3e3;border-left:6px solid #e03e3e;border-radius:14px;padding:10px 16px;margin:12px 0}
+pre{background:var(--code);border:2px solid #efe3bf;border-radius:14px;padding:12px 14px;overflow-x:auto;font-family:Consolas,"Courier New",monospace;font-size:.88rem;margin:8px 0}
+code{font-family:Consolas,"Courier New",monospace;background:var(--code);padding:1px 6px;border-radius:6px;font-size:.88em}
+.k{color:#c2410c;font-weight:700}.c{color:#8a8a8a}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:8px 0}
+th{background:var(--teal);color:#fff;padding:7px 10px;text-align:left}
+td{padding:6px 10px;border-bottom:1px solid var(--line)}
+tr.hit td{background:var(--tealS);font-weight:700}tr.miss td{opacity:.35}
+.wrap{overflow-x:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.flip{perspective:700px;height:130px;cursor:pointer}
+.flip div{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.f div{transform:rotateY(180deg)}
+.flip b,.flip p{position:absolute;inset:0;margin:0;backface-visibility:hidden;border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px}
+.flip b{background:var(--teal);color:#fff;font-size:1.1rem}
+.flip p{background:var(--sunS);border:2px solid var(--sun);transform:rotateY(180deg);font-size:.85rem}
+details{border:2px solid var(--line);border-radius:14px;padding:8px 14px;margin:8px 0;background:#fffdf8}
+summary{cursor:pointer;font-weight:700;color:var(--coral)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pills button,.nx{border:2px solid var(--coral);background:#fff;color:var(--coral);border-radius:30px;padding:6px 13px;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer}
+.pills button.on{background:var(--coral);color:#fff}
+.nx{background:var(--teal);border-color:var(--teal);color:#fff;font-size:1rem;padding:10px 24px;box-shadow:3px 3px 0 #0a6e64}
+.nav2{display:flex;justify-content:space-between;margin:10px 0 30px}
+.q{margin:14px 0}.q button{display:block;width:100%;text-align:left;margin:5px 0;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;font:inherit;cursor:pointer}
+.q button.ok{background:var(--tealS);border-color:var(--teal)}.q button.no{background:#ffe3e3;border-color:#e03e3e}
+.exp{font-size:.88rem;color:var(--mute);display:none}
+footer{text-align:center;padding:26px 16px 40px;color:var(--mute);font-size:.85rem;border-top:2px dashed var(--line)}
+footer b{color:var(--ink)}
+@media print{nav{display:none}section{display:block!important}}
+.topbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 18px;background:#04363A;color:#fff;font-size:.85rem}.topbar a{color:#ffd978;font-weight:700;text-decoration:none}.topbar a:hover{text-decoration:underline}
+</style>
 </head>
-<body data-mode="story" data-page="hub">
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-header"><div class="wrap hdr">
-<a class="brand" href="index.html"><span class="mark" aria-hidden="true">M</span><span><b>MforMathodology</b><small>Courses</small></span></a>
-<nav class="nav" aria-label="Main"><a href="index.html" aria-current="page">All courses</a><a href="#courses">Browse</a><a href="ge192/index.html">GE-192</a><a href="arch8086/index.html">ARCH8086</a><a href="pakstudies/index.html">Pak Studies</a><a href="dbsql/index.html">Database &amp; SQL</a><a href="#about">About</a></nav>
-<button type="button" class="menubtn" aria-expanded="false" aria-label="Menu">Menu</button>
-</div><div class="scrollbar" aria-hidden="true"></div></header>
-<main id="main">
+<body>
+<div class="topbar"><a href="../index.html">← All courses</a><span>MforMathodology · Database &amp; SQL</span></div>
+<header>
+<span class="badge">🤖 AI-generated site • Made by RABBIA ABID KHAN • MforMathodology</span>
+<h1>Database &amp; <span>SQL</span> — Kahani Suno Style</h1>
+<p class="sub">Class XI Informatics Practices, Chapter 8. Ratta nahi, samajh ke seekho — ek step, ek example, ek mazay ki baat. 🚀</p>
+<div class="slope">📈 Learning mein <b>slope</b> (roz ki consistency) <b>y-intercept</b> (aaj ki starting position) se zyada matter karta hai. Chhote steps, tez growth!</div>
+</header>
+<nav><div class="steps" id="steps"></div><div class="bar"><i id="pb"></i></div></nav>
+<main>
 
-<section class="hero hub-hero">
-  <div class="wrap hero-grid">
-    <div>
-      <span class="tag">MforMathodology · Study spaces</span>
-      <span class="scribble">Ek jagah, har course</span>
-      <h1>Pick a course. <em>Start from the idea.</em></h1>
-      <p class="lead">Each course here has its own page and its own way of teaching: stories before definitions, practice while you learn, and no shortcuts around the foundations. Choose one and begin.</p>
-      <div class="btn-row"><a class="btn" href="#courses">Browse courses</a><a class="btn ghost" href="#about">About MforMathodology</a></div>
-    </div>
-    <div class="shelf" aria-hidden="true">
-      <div class="tile t1"><small>GE-192 · Kahani Suno</small><p>"Manager wo hota hai jis ki kamyabi doosron ke kaam se banti hai."</p></div>
-      <div class="tile t2"><small>ARCH8086 · Assembly Studio</small><pre><b>MOV</b> AX, 5
-<b>ADD</b> AX, 3
-; AX = 8</pre></div>
-      <div class="tile t3"><small>Pakistan Studies · Urdu</small><p dir="rtl" lang="ur">رول بک کے بغیر کھیل کیسے چلتا ہے؟</p></div>
-    </div>
-  </div>
+<!-- 1 -->
+<section id="s0" class="on">
+<div class="card"><h2>1️⃣ Database kya hai?</h2>
+<div class="story"><b>Kahani:</b> Socho school ka register — har bacche ka naam, roll number, guardian ka phone. Agar ye sab kaghaz pe ho to dhoondna mushkil. Database wohi register hai, bas computer ke andar aur bijli ki raftar se search karta hai. ⚡</div>
+<h3>🔍 Query kya hoti hai? Database ka asli kaam</h3>
+<p><b>Query</b> ka matlab hai database se <b>sawal poochna</b>. Jaise Google se "Lahore ka mausam" poochte ho, waise database se "sab employees ke naam dikhao". Jawab hamesha ek <b>result table</b> hota hai. Chapter ke mutabiq data nikalne wali har query <b>SELECT</b> se likhi jati hai, isliye SELECT ko <b>query statement</b> kehte hain.</p>
+<div class="grid">
+<div class="story"><b>1. Sawal</b><br>"Kaun sa data chahiye?"</div>
+<div class="story"><b>2. SELECT likho</b><br>Sawal ko SQL mein badlo</div>
+<div class="story"><b>3. MySQL kaam karta hai</b><br>Tables mein se dhoond leta hai</div>
+<div class="story"><b>4. Result table</b><br>Jawab rows aur columns mein</div>
+</div>
+<div class="wrap"><table><tr><th>Sawal (Roman Urdu)</th><th>SQL query</th><th>Jawab</th></tr>
+<tr><td>Sab employees ke naam</td><td><code>SELECT Ename FROM EMPLOYEE;</code></td><td>10 naam</td></tr>
+<tr><td>50000 se zyada salary wale kaun?</td><td><code>SELECT Ename FROM EMPLOYEE WHERE Salary &gt; 50000;</code></td><td>Kritika</td></tr>
+<tr><td>Roll number 1 ka naam aur date of birth</td><td><code>SELECT SName, SDateofBirth FROM STUDENT WHERE RollNumber = 1;</code></td><td>Atharv Ahuja, 2003-05-15</td></tr>
+<tr><td>Kitne alag departments hain?</td><td><code>SELECT DISTINCT DeptId FROM EMPLOYEE;</code></td><td>D01 se D05 (5 values)</td></tr></table></div>
+<div class="tip">💡 <b>Yaad rakho:</b> SELECT sirf data <b>dikhata</b> hai, table mein kuch nahi badalta. Data badalne ke liye INSERT, UPDATE aur DELETE hain. Aur aap sirf batate ho <i>KYA</i> chahiye, <i>KAISE</i> nikalna hai wo SQL khud dekh leti hai.</div>
+<p><b>Database</b> related tables ka collection hota hai. <b>Table</b> mein <b>rows</b> (records) aur <b>columns</b> (attributes) hote hain. <b>RDBMS</b> (MySQL, Oracle, SQL Server...) tables ko aapas mein link karta hai.</p>
+<p><b>SQL</b> (Structured Query Language) wo zubaan hai jis se hum database se baat karte hain. Sab se pyari baat: aap sirf batate ho <i>KYA</i> chahiye, <i>KAISE</i> nikalna hai — wo SQL khud sambhal leti hai.</p>
+<div class="tip">✅ SQL case-insensitive hai (<code>name</code> = <code>NAME</code>). Har statement ke end pe <code>;</code> lagana mat bhoolna. Multi-line likho to prompt <code>mysql&gt;</code> se <code>-&gt;</code> ban jata hai.</div>
+<h3>Tap karo, flip karo 👇</h3>
+<div class="grid">
+<div class="flip"><div><b>Table</b><p>Rows + columns ka grid. Jaise STUDENT table.</p></div></div>
+<div class="flip"><div><b>Row / Record</b><p>Ek poori entry. Jaise ek student ki saari details.</p></div></div>
+<div class="flip"><div><b>Column / Attribute</b><p>Ek khaas feature. Jaise SName ya GPhone.</p></div></div>
+<div class="flip"><div><b>Primary Key</b><p>Wo column jo har row ko UNIQUE pehchaan de. Jaise RollNumber.</p></div></div>
+<div class="flip"><div><b>Foreign Key</b><p>Dusre table ki primary key ka hawala. STUDENT.GUID → GUARDIAN.GUID.</p></div></div>
+</div>
+<h3>File system vs Database — farq kya hai?</h3>
+<p>File system mein har kaam ke liye <b>alag programme</b> likhna padta hai. DBMS mein special query language (SQL) hoti hai, to data nikalna, badalna aur mitana ek line ka kaam ban jata hai. Ek hi data ko baar baar likhne (duplication) ki zaroorat bhi kam hoti hai.</p>
+<h3>SQL sirf "query" nahi, 4 kaam karti hai</h3>
+<div class="grid">
+<div class="story"><b>1. Define</b><br>Structure banana: CREATE, ALTER, DROP (DDL)</div>
+<div class="story"><b>2. Manipulate</b><br>Data daalna/badalna/mitana: INSERT, UPDATE, DELETE</div>
+<div class="story"><b>3. Constrain</b><br>Data pe qaide lagana: NOT NULL, UNIQUE, KEY...</div>
+<div class="story"><b>4. Retrieve</b><br>Data nikalna: SELECT (query)</div>
+</div>
+<div class="tip">🔧 MySQL free aur open source RDBMS hai (dev.mysql.com/downloads se download). Install ke baad jab <code>mysql&gt;</code> prompt dikhe to samjho wo SQL statements ke liye tayyar hai.</div>
+<details><summary>📖 Table ki zubaan: chaar lafz jo har jagah aayenge</summary><ul><li><b>Relation</b> = table ka formal naam.</li><li><b>Attribute</b> = column (feature), jaise SName.</li><li><b>Tuple / Record</b> = ek row, yani ek poori entry.</li><li><b>Degree</b> = columns ki ginti (STUDENT ki degree 4).</li></ul><p><b>Schema</b> table ka naksha hota hai: columns ke naam, un ke data types aur constraints. Table banane se pehle schema soch lena chahiye: kitne tables, har table mein kaun se columns, aur har column ka type. Chapter mein StudentAttendance ke liye yehi kiya gaya.</p></details><h3>Hamara chapter ka database: StudentAttendance</h3>
+<p>Isme 3 tables hain: <b>STUDENT</b>, <b>GUARDIAN</b>, <b>ATTENDANCE</b>. Student apne guardian se GUID ke zariye juda hai — yehi "relational" ka matlab hai! 🔗</p>
+</div>
+<div class="nav2"><span></span><button class="nx" onclick="go(1)">Agla step →</button></div>
 </section>
 
-<section class="section" id="courses">
-  <div class="wrap">
-    <span class="kicker">All courses</span>
-    <h2>Choose your course</h2>
-    <p class="sub">Every course opens on its own page, so you only see what you need for that class.</p>
-    <div class="filters" role="group" aria-label="Filter courses by subject">
-      <button type="button" data-f="all" aria-pressed="true">All</button>
-      <button type="button" data-f="management" aria-pressed="false">Management</button>
-      <button type="button" data-f="cs" aria-pressed="false">Computer science</button>
-      <button type="button" data-f="history" aria-pressed="false">Pakistan Studies</button>
-    </div>
-
-    <div class="courses" id="courseList">
-      <article class="course c-ge" data-subject="management">
-        <div class="top"><span class="code">GE-192</span><span class="st">Live · 3 chapters</span></div>
-        <div class="body">
-          <h3><a href="ge192/index.html">Organizational Management: Kahani Suno</a></h3>
-          <p class="tagline">Management ki kahani, aap ki zubaan mein</p>
-          <p>Management for CS undergraduates through one running story: a student startup, a carpool app and every decision a manager has to make. Each concept comes as a scene first, then an exam-ready English note, then a short example.</p>
-          <dl>
-            <dt>Format</dt><dd>Chapters with stories, mini-games and a quiz; Story and Exam modes</dd>
-            <dt>Language</dt><dd>Roman Urdu stories, exam notes in English</dd>
-            <dt>Scope</dt><dd>8 chapters planned; 3 live now (2 credit hours)</dd>
-          </dl>
-          <div class="cfoot"><div class="bar" role="presentation"><i id="geBar"></i></div><span class="chip" id="geTxt">Not started</span><a class="btn sm" id="geCta" href="ge192/index.html">Open course →</a></div>
-        </div>
-      </article>
-
-      <article class="course c-arch" data-subject="cs">
-        <div class="top"><span class="code">ARCH<span>8086</span></span><span class="st">Live · 10 modules</span></div>
-        <div class="body">
-          <h3><a href="arch8086/index.html">Computer Organization and Assembly Language</a></h3>
-          <p class="tagline">Learn assembly. Think like a CPU.</p>
-          <p>Learn 8086 assembly and computer architecture through interactive lessons, hands-on coding checkpoints and a browser-based CPU sandbox.</p>
-          <dl>
-            <dt>Format</dt><dd>10 modules with 30 checkpoints, a CPU sandbox, hardware tools and a challenge lab</dd>
-            <dt>Topics</dt><dd>Buses, registers and flags, memory segmentation, addressing modes, control flow, the stack, strings and DOS</dd>
-            <dt>Language</dt><dd>English</dd>
-          </dl>
-          <div class="cfoot"><span class="chip">Runs in your browser</span><a class="btn sm" href="arch8086/index.html">Open course →</a></div>
-        </div>
-      </article>
-
-      <article class="course c-pak" data-subject="history">
-        <div class="top"><span class="code">PAK<span>STUDIES</span></span><span class="st">Live · 1 chapter</span></div>
-        <div class="body">
-          <h3><a href="pakstudies/index.html">Pakistan Studies, told as a story</a></h3>
-          <p class="tagline" dir="rtl" lang="ur">خشک تاریخ؟ نہیں، کہانی۔</p>
-          <p>Political history of Pakistan with the dry parts turned into a chain you can see: an interactive timeline, order games, flip cards, a spaced-repetition planner and a quiz.</p>
-          <dl>
-            <dt>Format</dt><dd>Story first, then key points, dates and a "remember" box; Story and Exam modes</dd>
-            <dt>Language</dt><dd>Urdu (right to left)</dd>
-            <dt>Scope</dt><dd>Chapter 2 (1947 to 1955) live; more chapters to follow</dd>
-          </dl>
-          <div class="cfoot"><div class="bar" role="presentation"><i id="pkBar"></i></div><span class="chip" id="pkTxt">Not started</span><a class="btn sm" id="pkCta" href="pakstudies/index.html">Open course →</a></div>
-        </div>
-      </article>
-
-      <article class="course c-arch c-db" data-subject="cs">
-        <div class="top"><span class="code">DB<span>SQL</span></span><span class="st">Live · 7 steps</span></div>
-        <div class="body">
-          <h3><a href="dbsql/index.html">Database &amp; SQL</a></h3>
-          <p class="tagline">Kahani Suno style: samjho, phir query likho</p>
-          <p>An introduction to relational databases and SQL with MySQL: create tables, insert and update data, and query it with WHERE, LIKE, IN, BETWEEN and ORDER BY. Every idea comes with a Roman Urdu explanation, a worked example and its output.</p>
-          <dl>
-            <dt>Format</dt><dd>7 steps with flip cards, detail boxes, a live query playground and an 8-question quiz</dd>
-            <dt>Language</dt><dd>Roman Urdu explanations, SQL in English</dd>
-            <dt>Scope</dt><dd>Introductory level, based on the Class XI Informatics Practices SQL chapter (NCERT)</dd>
-          </dl>
-          <div class="cfoot"><div class="bar" role="presentation"><i id="dbBar"></i></div><span class="chip" id="dbTxt">Not started</span><a class="btn sm" id="dbCta" href="dbsql/index.html">Open course →</a></div>
-        </div>
-      </article>
-
-      <div class="course soon" data-subject="all-only">
-        <div class="plus" aria-hidden="true">+</div>
-        <h3 style="font-size:1.25rem">More courses will appear here</h3>
-        <p>New courses are added to this page as they are published.</p>
-      </div>
-    </div>
-  </div>
+<!-- 2 -->
+<section id="s1">
+<div class="card"><h2>2️⃣ Data Types &amp; Constraints</h2>
+<p>Har column ka ek <b>data type</b> hota hai — ye decide karta hai ke us pe kaun se operations ho sakte hain (number pe jama-tafreeq, text pe nahi).</p>
+<div class="wrap"><table><tr><th>Type</th><th>Matlab</th><th>Example</th></tr>
+<tr><td><code>CHAR(n)</code></td><td>Fixed length. Kam ho to right side pe spaces bhar deta hai</td><td>Aadhaar: CHAR(12)</td></tr>
+<tr><td><code>VARCHAR(n)</code></td><td>Variable length, maximum n</td><td>Name: VARCHAR(20)</td></tr>
+<tr><td><code>INT</code></td><td>Poora number, 4 bytes (−2147483648 se 2147483647)</td><td>RollNumber</td></tr>
+<tr><td><code>FLOAT</code></td><td>Decimal wala number, 4 bytes</td><td>Marks 87.5</td></tr>
+<tr><td><code>DATE</code></td><td>Format <code>'YYYY-MM-DD'</code></td><td>'2003-05-15'</td></tr></table></div>
+<div class="tip">🧠 Phone number / Aadhaar CHAR kyun? Kyunke inpe jama-tafreeq nahi karte, aur length fixed hoti hai.</div>
+<h3>Har data type detail mein 🔍</h3><details><summary>CHAR(n) — fixed length</summary><p><b>n</b> 0 se 255 tak ho sakta hai. Jitni length declare ki, utni jagah hamesha reserve hoti hai; kam characters daalo to MySQL <b>right side pe spaces</b> bhar deta hai. Kab use karein: jab length hamesha barabar ho (Aadhaar 12 digits, P/A status 1 character).</p><pre>GUID CHAR(12)
+AttendanceStatus CHAR(1)</pre><p class="tip">📤 'city' ko CHAR(10) mein daalo to 'city' + 6 spaces store hote hain.</p></details><details><summary>VARCHAR(n) — variable length</summary><p><b>n</b> 0 se 65535 tak. n sirf <b>maximum</b> limit hai; asli jagah utni hi lagti hai jitni string chhoti/badi ho. Kab use karein: naam, address jaisi cheezen jin ki length badalti rehti hai.</p><pre>SName VARCHAR(20)
+GAddress VARCHAR(30)</pre><p class="tip">📤 'city' ko VARCHAR(30) mein daalo to sirf 4 characters ki jagah lagti hai.</p></details><details><summary>INT — poora number</summary><p>4 bytes leta hai. Range: <b>−2147483648 se 2147483647</b>. Is se bara number chahiye to <b>BIGINT</b> (8 bytes). Roll number jaise chhote integers ke liye perfect.</p><pre>RollNumber INT
+income INT</pre><p class="tip">📤 Think &amp; Reflect ka jawab: income ki minimum value −2147483648 aur maximum 2147483647.</p></details><details><summary>FLOAT — decimal number</summary><p>Decimal point wale numbers, 4 bytes. Kab use karein: marks, qeemat, percentage jaisi cheezen.</p><pre>Marks FLOAT</pre><p class="tip">📤 Misal: 87.5 store ho sakta hai, INT mein nahi.</p></details><details><summary>DATE — tareekh</summary><p>Format hamesha <b>'YYYY-MM-DD'</b> (4 digit saal, 2 digit mahina, 2 digit din). Range <b>'1000-01-01' se '9999-12-31'</b>. Insert karte waqt single quotes zaroori.</p><pre>SDateofBirth DATE
+-- INSERT mein: '2003-05-15'</pre><p class="tip">📤 Ghalat order (15-05-2003) mat likho, hamesha saal pehle.</p></details><h3>Constraints = data ke liye qaide</h3>
+<div class="pills" id="cons"></div>
+<p id="conx" class="story">Upar kisi constraint pe click karo 👆</p>
+<h3>Har constraint detail mein 🔍 (CREATE TABLE ke andar likhne ka style)</h3><details><summary>NOT NULL</summary><p>Column khali (NULL) nahi reh sakta. NULL ka matlab hai <b>missing / unknown / not applicable</b>; ye 0 ya khali string nahi hai. Default mein har column NULL ho sakta hai, sirf primary key nahi.</p><pre>SName VARCHAR(20) <span class="k">NOT NULL</span></pre><p class="tip">📤 Naam ke bina student insert karoge to aam (strict) mode mein error aayega.</p></details><details><summary>UNIQUE</summary><p>Column ki saari values alag alag hon. Do guardians ka phone number same nahi ho sakta. NULL allowed hai (Danny Dsouza ka GPhone NULL tha).</p><pre>GPhone CHAR(10) <span class="k">UNIQUE</span></pre><p class="tip">📤 Dobara wohi phone number insert karoge to reject.</p></details><details><summary>DEFAULT</summary><p>Agar insert ke waqt value na do to ye pehle se tay value khud bhar jati hai.</p><pre>SDateofBirth DATE <span class="k">DEFAULT</span> '2000-05-15'</pre><p class="tip">📤 Date na do to 2000-05-15 save hogi.</p></details><details><summary>PRIMARY KEY</summary><p>Wo column jo har row ko <b>unique pehchaan</b> de. Ye NOT NULL + UNIQUE dono hota hai. Ek table mein ek hi primary key, lekin wo <b>composite</b> (kayi columns ki) ho sakti hai.</p><pre><span class="k">PRIMARY KEY</span> (RollNumber)
+<span class="k">PRIMARY KEY</span> (AttendanceDate, RollNumber)</pre><p class="tip">📤 Composite: ek student ki ek din mein sirf ek entry.</p></details><details><summary>FOREIGN KEY</summary><p>Ye column <b>dusre table ki primary key</b> ko refer karta hai. Is se tables aapas mein jurte hain. Foreign key NULL ho sakti hai.</p><pre><span class="k">FOREIGN KEY</span> (GUID) <span class="k">REFERENCES</span> GUARDIAN(GUID)</pre><p class="tip">📤 STUDENT mein GUID sirf wohi hogi jo GUARDIAN mein maujood ho (ya NULL).</p></details><h3>CHAR vs VARCHAR — ek example se</h3>
+<div class="story">Lafz <code>'city'</code> (4 letters) ko store karo:<br>• <code>CHAR(10)</code> → 'city' + <b>6 spaces</b> (right side pe), kyunke length fixed hai.<br>• <code>VARCHAR(30)</code> → sirf 4 characters ki jagah leta hai, maximum 30 tak jaa sakta hai.<br><b>Rule of thumb:</b> length hamesha same ho (Aadhaar, 'P'/'A') to CHAR; naam jaisa kuch jo badalta rahe to VARCHAR.</div>
+<details><summary>Asli schema dekho: STUDENT aur GUARDIAN (chapter ke tables)</summary>
+<div class="wrap"><table><tr><th>Table</th><th>Column</th><th>Type</th><th>Constraint</th></tr>
+<tr><td>STUDENT</td><td>RollNumber</td><td>INT</td><td>PRIMARY KEY</td></tr>
+<tr><td>STUDENT</td><td>SName</td><td>VARCHAR(20)</td><td>NOT NULL</td></tr>
+<tr><td>STUDENT</td><td>SDateofBirth</td><td>DATE</td><td>NOT NULL</td></tr>
+<tr><td>STUDENT</td><td>GUID</td><td>CHAR(12)</td><td>FOREIGN KEY</td></tr>
+<tr><td>GUARDIAN</td><td>GUID</td><td>CHAR(12)</td><td>PRIMARY KEY</td></tr>
+<tr><td>GUARDIAN</td><td>GName</td><td>VARCHAR(20)</td><td>NOT NULL</td></tr>
+<tr><td>GUARDIAN</td><td>GPhone</td><td>CHAR(10)</td><td>NULL, UNIQUE</td></tr>
+<tr><td>GUARDIAN</td><td>GAddress</td><td>VARCHAR(30)</td><td>NOT NULL</td></tr></table></div>
+<p><b>ATTENDANCE</b> ki primary key <b>composite</b> hai: (AttendanceDate, RollNumber) — yani ek student ki ek din mein sirf ek hi entry. Ye bilkul waisa hai jaise ek point (x, y) sirf dono coordinates milke unique hota hai! 📐</p></details>
+<p id="conx" class="story">Upar kisi constraint pe click karo 👆</p>
+</div>
+<div class="nav2"><button class="nx" onclick="go(0)">← Pichla</button><button class="nx" onclick="go(2)">Agla step →</button></div>
 </section>
 
-<section class="section alt" id="how">
-  <div class="wrap">
-    <span class="kicker">How it works</span>
-    <h2>One home, many study spaces</h2>
-    <div class="pillars">
-      <div class="card"><h3 style="font-size:1.15rem;margin-bottom:.4rem">One course, one page</h3><p style="margin:0">Each course lives in its own space with its own chapters, tools and navigation. An "All courses" link on every page brings you back here.</p></div>
-      <div class="card"><h3 style="font-size:1.15rem;margin-bottom:.4rem">Learn by doing</h3><p style="margin:0">Quizzes, mini-games, calculators and a CPU sandbox: you try the idea before you memorise it.</p></div>
-      <div class="card"><h3 style="font-size:1.15rem;margin-bottom:.4rem">Pick up where you left off</h3><p style="margin:0">GE-192, Pakistan Studies and Database &amp; SQL remember your progress on this device, with no account needed. Clearing your browser data resets it.</p></div>
-    </div>
-  </div>
+<!-- 3 -->
+<section id="s2">
+<div class="card"><h2>3️⃣ DDL — Structure banana (CREATE, ALTER, DROP)</h2>
+<p>DDL (Data Definition Language) se hum database aur tables ka <i>dhancha</i> banate hain. Ek ek karke kholo 👇</p>
+<details open><summary>① Database banao aur use karo</summary>
+<pre><span class="k">CREATE DATABASE</span> StudentAttendance;
+<span class="k">USE</span> StudentAttendance;
+<span class="k">SHOW TABLES</span>;   <span class="c">-- shuru mein: Empty set</span></pre></details>
+<details><summary>② Table banao (CREATE TABLE)</summary>
+<pre><span class="k">CREATE TABLE</span> STUDENT(
+  RollNumber <span class="k">INT</span>,
+  SName <span class="k">VARCHAR</span>(20),
+  SDateofBirth <span class="k">DATE</span>,
+  GUID <span class="k">CHAR</span>(12),
+  <span class="k">PRIMARY KEY</span> (RollNumber));
+<span class="k">DESC</span> STUDENT;   <span class="c">-- structure dekhne ke liye</span></pre>
+<p>Columns comma <code>,</code> se alag hote hain. Columns ki ginti = table ki <b>degree</b>. STUDENT ki degree = 4.</p></details>
+<details><summary>🔬 CREATE TABLE line by line samjho</summary><p>Neeche STUDENT table ki har line ka matlab:</p><table><tr><th>Line</th><th>Matlab</th></tr><tr><td><code>CREATE TABLE STUDENT(</code></td><td>"STUDENT naam ka naya table banao"</td></tr><tr><td><code>RollNumber INT,</code></td><td>column ka naam, phir uska type. End pe comma</td></tr><tr><td><code>SName VARCHAR(20),</code></td><td>20 characters tak ka naam</td></tr><tr><td><code>PRIMARY KEY (RollNumber));</code></td><td>RollNumber har row ki pehchaan. Bracket band karke semicolon</td></tr></table><p><b>DESC STUDENT;</b> ke output mein columns ka matlab: <b>Field</b> = column ka naam, <b>Type</b> = data type, <b>Null</b> = NULL allowed hai (YES) ya nahi (NO), <b>Key</b> = PRI agar primary key, <b>Default</b> = default value, <b>Extra</b> = extra info. Dekho: RollNumber ke samne Null = NO aur Key = PRI aata hai, kyunke primary key kabhi NULL nahi hoti.</p></details><details><summary>③ ALTER — banne ke baad badlav</summary>
+<pre><span class="k">ALTER TABLE</span> GUARDIAN <span class="k">ADD PRIMARY KEY</span> (GUID);
+<span class="k">ALTER TABLE</span> STUDENT <span class="k">ADD FOREIGN KEY</span>(GUID) <span class="k">REFERENCES</span> GUARDIAN(GUID);
+<span class="k">ALTER TABLE</span> GUARDIAN <span class="k">ADD UNIQUE</span>(GPhone);
+<span class="k">ALTER TABLE</span> GUARDIAN <span class="k">ADD</span> income <span class="k">INT</span>;            <span class="c">-- naya column</span>
+<span class="k">ALTER TABLE</span> GUARDIAN <span class="k">MODIFY</span> GAddress <span class="k">VARCHAR</span>(40);
+<span class="k">ALTER TABLE</span> STUDENT <span class="k">MODIFY</span> SName <span class="k">VARCHAR</span>(20) <span class="k">NOT NULL</span>;
+<span class="k">ALTER TABLE</span> GUARDIAN <span class="k">DROP</span> income;             <span class="c">-- column hatao</span></pre>
+<div class="tip">Foreign key lagane se pehle: referenced table bana hona chahiye, referenced column primary key ho, aur dono ka data type aur size same ho.</div></details>
+<details><summary>④ DROP — ⚠️ khatarnaak button</summary>
+<pre><span class="k">DROP TABLE</span> table_name;
+<span class="k">DROP DATABASE</span> database_name;</pre>
+<div class="warn"><b>Undo nahi hota!</b> Database drop kiya to uske saare tables bhi ghayab. Practice ke end mein hi use karo.</div></details>
+<details><summary>ALTER TABLE ke 9 kaam — syntax + example (A se I)</summary><div class="wrap"><table><tr><th></th><th>Kaam</th><th>Example</th></tr><tr><td>A</td><td>Primary key lagana (composite bhi)</td><td><code>ALTER TABLE ATTENDANCE ADD PRIMARY KEY(AttendanceDate, RollNumber);</code></td></tr><tr><td>B</td><td>Foreign key lagana</td><td><code>ALTER TABLE STUDENT ADD FOREIGN KEY(GUID) REFERENCES GUARDIAN(GUID);</code></td></tr><tr><td>C</td><td>UNIQUE lagana</td><td><code>ALTER TABLE GUARDIAN ADD UNIQUE(GPhone);</code></td></tr><tr><td>D</td><td>Naya column jorna</td><td><code>ALTER TABLE GUARDIAN ADD income INT;</code></td></tr><tr><td>E</td><td>Data type/size badalna</td><td><code>ALTER TABLE GUARDIAN MODIFY GAddress VARCHAR(40);</code></td></tr><tr><td>F</td><td>NULL se NOT NULL</td><td><code>ALTER TABLE STUDENT MODIFY SName VARCHAR(20) NOT NULL;</code></td></tr><tr><td>G</td><td>Default value lagana</td><td><code>ALTER TABLE STUDENT MODIFY SDateofBirth DATE DEFAULT '2000-05-15';</code></td></tr><tr><td>H</td><td>Column hatana</td><td><code>ALTER TABLE GUARDIAN DROP income;</code></td></tr><tr><td>I</td><td>Primary key hatana</td><td><code>ALTER TABLE GUARDIAN DROP PRIMARY KEY;</code></td></tr></table></div><p>Yaad rakho: ALTER se sirf <b>structure</b> badalta hai, data nahi. MODIFY mein data type dobara likhna zaroori hai. Primary key hata di to naya lagana mat bhoolna, har table ki primary key honi chahiye.</p></details><details><summary>⑤ Foreign key ke 3 qaide aur common ghaltiyan</summary>
+<ul><li>Referenced table <b>pehle se bana</b> ho.</li><li>Referenced column <b>primary key</b> ka hissa ho.</li><li>Dono columns ka <b>data type aur size same</b> ho (CHAR(12) ↔ CHAR(12)).</li></ul>
+<p class="tip">🎓 <b>Note:</b> ye qaide kitab ke hain, exam ke liye yehi likho. Asli MySQL (InnoDB) is se thori zyada flexible hai, jaise kuch UNIQUE/indexed columns bhi refer ho sakte hain. Pakka hona ho to MySQL docs dekho.</p>
+<p>Ek table mein <b>kayi foreign keys</b> ho sakti hain, lekin har foreign key ek hi attribute pe define hoti hai. Isi liye tables ka sahi order hai: GUARDIAN → STUDENT → ATTENDANCE.</p>
+<div class="tip">❗ ALTER MODIFY mein data type likhna zaroori hai, sirf NOT NULL likhna kaafi nahi: <code>MODIFY SName VARCHAR(20) NOT NULL</code>. Default ke liye bhi yehi: <code>MODIFY SDateofBirth DATE DEFAULT '2000-05-15'</code>.<br>⚠️ Kitab ke printed statement mein date bina quotes ke hai. Bina quotes <code>2000-05-15</code> ek <b>hisaab</b> ban jata hai (2000 − 5 − 15 = 1980), date nahi! Date hamesha quotes mein.</div></details>
+
+</div>
+<div class="nav2"><button class="nx" onclick="go(1)">← Pichla</button><button class="nx" onclick="go(3)">Agla step →</button></div>
 </section>
 
-<section class="section" id="about">
-  <div class="wrap">
-    <div class="card about-card">
-      <div class="avatar" aria-hidden="true">R</div>
-      <div>
-        <span class="kicker">About</span>
-        <h2 style="font-size:clamp(1.4rem,3vw,1.9rem);margin-bottom:.4rem">Foundations first, no shortcuts</h2>
-        <p style="margin:0">MforMathodology is run by Rabbia Abid Khan, a mathematics graduate and maths communicator who teaches university-level students, primarily in Pakistan. The idea behind every course: build the foundation strongly enough that the complexity feels natural.</p>
-      </div>
-    </div>
-  </div>
+<!-- 4 -->
+<section id="s3">
+<div class="card"><h2>4️⃣ INSERT — Table mein data bharna</h2>
+<div class="story"><b>Golden rule:</b> Pehle <b>GUARDIAN</b> bharo, phir <b>STUDENT</b>. Kyun? Student ka foreign key guardian ko point karta hai — jo exist hi nahi, usay point nahi kar sakte! 👨‍👩‍👧</div>
+<h3>Tareeqa 1: saari values (column order mein)</h3>
+<pre><span class="k">INSERT INTO</span> GUARDIAN
+<span class="k">VALUES</span> ('444444444444', 'Amit Ahuja', '5711492685', 'G-35, Ashok vihar, Delhi');</pre>
+<h3>Tareeqa 2: sirf chuninda columns</h3>
+<pre><span class="k">INSERT INTO</span> GUARDIAN(GUID, GName, GAddress)
+<span class="k">VALUES</span> ('333333333333', 'Danny Dsouza', 'S -13, Ashok Village, Daman');
+<span class="c">-- GPhone NULL ho jayega</span></pre>
+<pre><span class="k">INSERT INTO</span> STUDENT <span class="k">VALUES</span>(3, 'Taleem Shah', '2002-02-28', <span class="k">NULL</span>);</pre>
+<div class="tip">📝 Text aur date values hamesha single quotes <code>' '</code> mein. Agar column order yaad na ho to Tareeqa 2 (column names ke saath) use karo — wohi safe hai.</div>
+<div class="warn">🔎 <b>Chapter ki ek kamzori:</b> kitab mein GUID aur phone bina quotes ke likhe hain. Lekin ye CHAR columns hain, to quotes mein likhna behtar hai. Warna number ban kar <b>shuru ka 0 gum ho sakta hai</b> (jaise 0300... wala phone number). Isi liye mere examples mein quotes lage hain.</div>
+<details><summary>🧭 Kaun sa INSERT tareeqa kab chunein?</summary><ul><li><b>Saari values ek order mein:</b> tab chalo jab har column ki value tumhare paas ho. Values ki ginti columns ke barabar aur order bilkul table jaisa.</li><li><b>Column names ke saath:</b> jab kuch columns chhodne hon (wo NULL ya default ban jayenge) ya order pe shak ho. Names jis order mein likhoge, values bhi usi order mein.</li><li><b>NULL khud likhna:</b> naam na dene wale tareeqe mein bhi position bharne ke liye <code>NULL</code> likhna padta hai.</li></ul><p>Poora tarteeb: pehle <b>GUARDIAN</b>, phir <b>STUDENT</b>, aakhir mein <b>ATTENDANCE</b> (jo STUDENT ko refer karta hai). Har insert ke baad <code>SELECT * FROM table_name;</code> se check karo.</p></details><h3>Kya galat ho sakta hai? (error ke scenarios)</h3>
+<div class="grid">
+<div class="story">❌ <b>Duplicate primary key:</b> RollNumber 3 dobara insert kiya to reject.</div>
+<div class="story">❌ <b>Guardian maujood nahi:</b> aisa GUID daalna jo GUARDIAN mein hai hi nahi, foreign key rule todta hai.</div>
+<div class="story">❌ <b>NOT NULL column khali:</b> jab ALTER MODIFY se SName pe NOT NULL laga do, uske baad naam ke bina student insert nahi hoga.</div>
+</div>
+<div class="tip">Isi liye STUDENT mein Taleem Shah ke liye GUID <code>NULL</code> rakha tha, kyunke foreign key NULL ho sakti hai. Baad mein UPDATE se guardian jor diya.</div>
+<p><b>Sochne wali baat 🤔:</b> Kya do students ka roll number same ho sakta hai? <i>(Hint: primary key!)</i></p>
+<details><summary>Jawab dekho</summary>Nahi. RollNumber primary key hai, to duplicate value reject ho jayegi.</details>
+</div>
+<div class="nav2"><button class="nx" onclick="go(2)">← Pichla</button><button class="nx" onclick="go(4)">Agla step →</button></div>
 </section>
 
+<!-- 5 -->
+<section id="s4">
+<div class="card"><h2>5️⃣ SELECT — Data nikalna (asli mazaa!)</h2>
+<pre><span class="k">SELECT</span> attribute1, attribute2
+<span class="k">FROM</span> table_name
+<span class="k">WHERE</span> condition;   <span class="c">-- WHERE optional hai</span></pre>
+<p><code>SELECT *</code> ka matlab: saare columns. Neeche EMPLOYEE table pe khud try karo — query chuno aur dekho kaun si rows "chamakti" hain ✨</p>
+<div class="pills" id="qp"></div>
+<pre id="qsql"><span class="c">-- koi query chuno</span></pre>
+<div class="wrap"><table id="emp"></table></div>
+<p id="qinfo" class="tip">Kisi button pe click karo.</p>
+<details><summary>🧠 SQL query ko dimaag mein kaise parhein?</summary><p>Likhte waqt <code>SELECT</code> pehle aata hai, lekin sochne ka asaan tareeqa ye hai:</p><ol><li><b>FROM</b>: kaun sa table?</li><li><b>WHERE</b>: kaun si rows rakhni hain?</li><li><b>SELECT</b>: un rows ke kaun se columns dikhane hain?</li><li><b>ORDER BY</b>: kis tarteeb mein?</li></ol><p>Misal: <i>"EMPLOYEE se woh log jin ki salary 40000 se zyada, un ke naam, bari salary pehle"</i></p><pre><span class="k">SELECT</span> Ename, Salary
+<span class="k">FROM</span> EMPLOYEE
+<span class="k">WHERE</span> Salary &gt; 40000
+<span class="k">ORDER BY</span> Salary <span class="k">DESC</span>;</pre><p class="tip">Result: Kritika 60000, Tanya 50000, Sanya 48000, Shabbir 45000, Daribha 42000.</p></details><details><summary>⚖️ AND vs OR — farq ek nazar mein</summary><p>Example 8.6 (AND) ne 6 rows di thin. Ab OR lagao to kya hoga?</p><pre><span class="k">SELECT</span> *
+<span class="k">FROM</span> EMPLOYEE
+<span class="k">WHERE</span> Salary &gt; 5000 <span class="k">OR</span> DeptId = 'D04';</pre><p class="tip">OR mein <b>ek</b> condition sahi hone se row aa jati hai. Yahan sab 10 employees ki salary 5000 se zyada hai, isliye saari 10 rows aati hain. AND mein dono sahi hone chahiye, isliye result chhota hota hai. <b>AND = tang karta hai (kam rows), OR = kholta hai (zyada rows).</b></p></details><details><summary>🚫 Common ghaltiyan jo exam mein hoti hain</summary><ul><li>Statement ke end pe <code>;</code> bhool jana.</li><li><code>Bonus = NULL</code> likhna, sahi hai <code>IS NULL</code>.</li><li>Text value bina quotes ke likhna: <code>DeptId = D01</code> ghalat, <code>'D01'</code> sahi.</li><li><code>NOT IN</code> ki jagah sirf <code>IN</code> likh dena.</li><li>BETWEEN mein sochna ke end values shamil nahi. Wo shamil hoti hain.</li><li><code>LIKE</code> ke bajaye <code>=</code> se aadhe naam ka pattern dhoondna.</li></ul></details><h3>📚 SELECT ke saare roop: kaam aur example</h3><p>Har query ki buniyad ek hi hai: <b>SELECT</b> (kya dikhana) + <b>FROM</b> (kahan se) + optional <b>WHERE</b> (kis shart pe) + optional <b>ORDER BY</b> (kis tarteeb mein). Neeche ke sab examples EMPLOYEE table (Table 8.8) ya STUDENT table pe hain.</p><div class="wrap"><table><tr><th>SELECT ka roop</th><th>Kaam / use</th><th>Example</th><th>Result</th></tr><tr><td><b>SELECT *</b></td><td>Saare columns, saari rows dekhni hon. Table check karne ke liye sab se aam.</td><td><code>SELECT * FROM EMPLOYEE;</code></td><td>10 rows, 5 columns</td></tr><tr><td><b>SELECT col1, col2</b></td><td>Sirf wohi columns jo chahiye. Columns comma se alag.</td><td><code>SELECT EmpNo, Ename FROM EMPLOYEE;</code></td><td>10 rows, sirf 2 columns</td></tr><tr><td><b>SELECT col AS alias</b></td><td>Output mein column ka naya naam dikhana. Asli table nahi badalta.</td><td><code>SELECT Ename AS Name FROM EMPLOYEE;</code></td><td>Column ka naam "Name" dikhta hai</td></tr><tr><td><b>SELECT expression</b></td><td>Column pe hisaab kitab (+ - * /). Result naye label ke saath.</td><td><code>SELECT Ename, Salary*12 AS 'Annual Salary' FROM EMPLOYEE;</code></td><td>Aaliya: 120000, Kritika: 720000</td></tr><tr><td><b>SELECT DISTINCT</b></td><td>Duplicate values hata kar har value sirf ek baar.</td><td><code>SELECT DISTINCT DeptId FROM EMPLOYEE;</code></td><td>D02, D01, D04, D03, D05 (5 rows)</td></tr><tr><td><b>SELECT ... WHERE</b></td><td>Sirf wohi rows jo shart poori karein.</td><td><code>SELECT Ename FROM EMPLOYEE WHERE Salary &gt; 45000;</code></td><td>Kritika, Sanya, Tanya</td></tr><tr><td><b>SELECT ... WHERE ... BETWEEN</b></td><td>Range ki shart, dono ends shamil.</td><td><code>SELECT Ename FROM EMPLOYEE WHERE Salary BETWEEN 20000 AND 50000;</code></td><td>6 naam: Shabbir, Joseph, Sanya, Nachaobi, Daribha, Tanya</td></tr><tr><td><b>SELECT ... WHERE ... IN</b></td><td>Kayi exact values mein se koi ek match.</td><td><code>SELECT Ename FROM EMPLOYEE WHERE DeptId IN ('D01', 'D02');</code></td><td>Aaliya, Kritika, Shabbir, Sanya, Vergese</td></tr><tr><td><b>SELECT ... WHERE ... LIKE</b></td><td>Aadhe naam ya pattern se dhoondna.</td><td><code>SELECT Ename FROM EMPLOYEE WHERE Ename LIKE 'K%';</code></td><td>Kritika</td></tr><tr><td><b>SELECT ... WHERE ... IS NULL</b></td><td>Khali (NULL) values dhoondna.</td><td><code>SELECT Ename FROM EMPLOYEE WHERE Bonus IS NULL;</code></td><td>Vergese, Nachaobi, Daribha</td></tr><tr><td><b>SELECT ... ORDER BY</b></td><td>Result ko tarteeb dena. Ulta karne ke liye DESC.</td><td><code>SELECT Ename, Salary FROM EMPLOYEE ORDER BY Salary DESC;</code></td><td>Kritika 60000 sab se upar, Aaliya 10000 sab se neeche</td></tr><tr><td><b>SELECT ... FROM STUDENT WHERE</b></td><td>Kisi ek record ki details nikalna (chapter ka Example 8.2).</td><td><code>SELECT SName, SDateofBirth FROM STUDENT WHERE RollNumber = 1;</code></td><td>Atharv Ahuja, 2003-05-15</td></tr></table></div><h3>Har clause detail mein 🔍 (EMPLOYEE table pe)</h3><details><summary>1. Selected columns (projection)</summary><p>Sab columns nahi, sirf wohi jo chahiye. Columns comma se alag likho. <code>*</code> ka matlab saare columns.</p><pre><span class="k">SELECT</span> EmpNo, Ename
+<span class="k">FROM</span> EMPLOYEE;</pre><p class="tip">📤 10 rows: sirf EmpNo aur Ename ke do columns dikhte hain.</p></details><details><summary>2. AS — column ka naya naam</summary><p>Output mein label badalta hai, asli table nahi. Space wala naam quotes mein.</p><pre><span class="k">SELECT</span> Ename <span class="k">AS</span> Name, Salary*12 <span class="k">AS</span> 'Annual Salary'
+<span class="k">FROM</span> EMPLOYEE;</pre><p class="tip">📤 Aaliya → 120000, Kritika → 720000, Tanya → 600000.</p></details><details><summary>3. DISTINCT — duplicates hatao</summary><p>Same value baar baar aaye to sirf ek baar dikhata hai.</p><pre><span class="k">SELECT</span> <span class="k">DISTINCT</span> Salary
+<span class="k">FROM</span> EMPLOYEE
+<span class="k">WHERE</span> DeptId = 'D01';</pre><p class="tip">📤 D01 ki salaries: 60000, 45000, 15000 (3 rows).</p></details><details><summary>4. WHERE + relational operators</summary><p>Condition lagane ke liye. Operators: <code>=  &lt;  &lt;=  &gt;  &gt;=  !=</code>. Text values ('D01') quotes mein, numbers bina quotes.</p><pre><span class="k">SELECT</span> Ename, Salary
+<span class="k">FROM</span> EMPLOYEE
+<span class="k">WHERE</span> Salary &gt; 45000;</pre><p class="tip">📤 Kritika 60000, Sanya 48000, Tanya 50000.</p></details><details><summary>5. AND — dono conditions true</summary><p>Row tab aati hai jab <b>dono</b> conditions sahi hon.</p><pre><span class="k">SELECT</span> *
+<span class="k">FROM</span> EMPLOYEE
+<span class="k">WHERE</span> Salary &gt; 5000 <span class="k">AND</span> DeptId = 'D04';</pre><p class="tip">📤 Gurpreet (19000) aur Daribha (42000).</p></details><details><summary>6. OR — koi ek bhi true</summary><p>Row tab aati hai jab <b>kam az kam ek</b> condition sahi ho.</p><pre><span class="k">SELECT</span> *
+<span class="k">FROM</span> EMPLOYEE
+<span class="k">WHERE</span> DeptId = 'D01' <span class="k">OR</span> DeptId = 'D02' <span class="k">OR</span> DeptId = 'D04';</pre><p class="tip">📤 7 rows: Aaliya, Kritika, Shabbir, Gurpreet, Sanya, Vergese, Daribha.</p></details><details><summary>7. NOT — ulta</summary><p>Condition ko palat deta hai.</p><pre><span class="k">SELECT</span> *
+<span class="k">FROM</span> EMPLOYEE
+<span class="k">WHERE</span> <span class="k">NOT</span> Ename = 'Aaliya';</pre><p class="tip">📤 Aaliya ke ilawa baqi 9 employees.</p></details><details><summary>8. BETWEEN — range (dono ends shamil)</summary><p><code>Salary &gt;= 20000 AND Salary &lt;= 50000</code> ka chhota rasta.</p><pre><span class="k">SELECT</span> Ename, DeptId
+<span class="k">FROM</span> EMPLOYEE
+<span class="k">WHERE</span> Salary <span class="k">BETWEEN</span> 20000 <span class="k">AND</span> 50000;</pre><p class="tip">📤 6 rows: Shabbir, Joseph, Sanya, Nachaobi, Daribha, Tanya.</p></details><details><summary>9. IN / NOT IN — list membership</summary><p>Kayi OR ki jagah ek saaf line. NOT IN list ke ilawa sab.</p><pre><span class="k">SELECT</span> *
+<span class="k">FROM</span> EMPLOYEE
+<span class="k">WHERE</span> DeptId <span class="k">NOT</span> <span class="k">IN</span> ('D01', 'D02');</pre><p class="tip">📤 NOT IN: 5 rows (Gurpreet, Joseph, Nachaobi, Daribha, Tanya).</p></details><details><summary>10. ORDER BY — tarteeb</summary><p>Default ascending (chhota se bara). Ulta karna ho to DESC.</p><pre><span class="k">SELECT</span> *
+<span class="k">FROM</span> EMPLOYEE
+<span class="k">ORDER BY</span> Salary <span class="k">DESC</span>;</pre><p class="tip">📤 Sab se upar Kritika (60000), sab se neeche Aaliya (10000).</p></details><details><summary>11. IS NULL / IS NOT NULL</summary><p>NULL ko <code>=</code> se check nahi kar sakte. NULL ≠ 0, aur NULL ke saath hisaab ka nateeja bhi NULL (5 + NULL = NULL).</p><pre><span class="k">SELECT</span> *
+<span class="k">FROM</span> EMPLOYEE
+<span class="k">WHERE</span> Bonus <span class="k">IS NULL</span>;</pre><p class="tip">📤 IS NULL: Vergese, Nachaobi, Daribha. IS NOT NULL: baqi 7.</p></details><details><summary>12. LIKE — pattern matching</summary><p><code>%</code> = zero ya zyada characters, <code>_</code> = bilkul ek character. <code>=</code> se aadha naam match nahi hota.</p><pre><span class="k">SELECT</span> *
+<span class="k">FROM</span> EMPLOYEE
+<span class="k">WHERE</span> Ename <span class="k">LIKE</span> 'K%';</pre><p class="tip">📤 'K%' → Kritika | '%a' → Aaliya, Kritika, Sanya, Daribha, Tanya | '_ANYA' → Sanya, Tanya | '%se%' → Joseph, Vergese | '_a%' → Aaliya, Sanya, Nachaobi, Daribha, Tanya</p></details><h3>Worked examples (chapter ke tables se)</h3>
+<details><summary>Example A: Annual salary + alias</summary>
+<pre><span class="k">SELECT</span> Ename <span class="k">AS</span> Name, Salary*12 <span class="k">AS</span> 'Annual Salary'
+<span class="k">FROM</span> EMPLOYEE;</pre>
+<p>Aaliya: 10000 × 12 = <b>120000</b>, Kritika: 60000 × 12 = <b>720000</b>. 'Annual Salary' sirf output ka label hai, table mein naya column nahi banta. Space wale alias ko quotes mein likhna zaroori hai.</p></details>
+<details><summary>Example B: DISTINCT</summary>
+<pre><span class="k">SELECT DISTINCT</span> DeptId <span class="k">FROM</span> EMPLOYEE;</pre>
+<p>10 employees hain lekin sirf 5 departments: D01, D02, D03, D04, D05. DISTINCT har value sirf ek baar dikhata hai.</p></details>
+<details><summary>Example C: Kaun si query kab? (decision guide)</summary>
+<ul><li>Ek range (20000 se 50000) → <code>BETWEEN</code></li><li>Kayi exact options (D01, D02, D04) → <code>IN</code></li><li>Aadha adhoora naam yaad hai → <code>LIKE</code></li><li>Khali value → <code>IS NULL</code></li><li>Sorted list → <code>ORDER BY</code> (do columns bhi de sakte ho: <code>ORDER BY Salary, Bonus DESC</code>; DESC sirf Bonus pe lagta hai, Salary ascending hi rehti hai)</li></ul></details>
+<details><summary>Quick cheat-sheet (Roman Urdu)</summary>
+<ul>
+<li><code>AS</code> — output mein column ka naya naam (<code>Salary*12 AS 'Annual Salary'</code>). Asli table nahi badalta.</li>
+<li><code>DISTINCT</code> — duplicates hata kar sirf alag alag values.</li>
+<li><code>AND / OR / NOT</code> — conditions jodne ke liye.</li>
+<li><code>BETWEEN a AND b</code> — a aur b dono <b>inclusive</b>.</li>
+<li><code>IN (...)</code> — list mein se koi bhi match; <code>NOT IN</code> ulta.</li>
+<li><code>ORDER BY col [DESC]</code> — by default ascending.</li>
+<li><code>IS NULL / IS NOT NULL</code> — NULL check karne ka sahi tareeqa. NULL ≠ 0 aur <code>5 + NULL = NULL</code>.</li>
+<li><code>LIKE</code> — <code>%</code> = zero ya zyada characters, <code>_</code> = bilkul ek character.</li>
+</ul></details>
+<div class="warn">⚠️ <code>Bonus = NULL</code> kabhi kaam nahi karta. Hamesha <code>Bonus IS NULL</code> likho.</div>
+</div>
+<div class="nav2"><button class="nx" onclick="go(3)">← Pichla</button><button class="nx" onclick="go(5)">Agla step →</button></div>
+</section>
+
+<!-- 6 -->
+<section id="s5">
+<div class="card"><h2>6️⃣ UPDATE &amp; DELETE</h2>
+<h3>UPDATE — purani value badalna</h3>
+<pre><span class="k">UPDATE</span> STUDENT
+<span class="k">SET</span> GUID = '101010101010'
+<span class="k">WHERE</span> RollNumber = 3;</pre>
+<h3>DELETE — row mitana</h3>
+<pre><span class="k">DELETE FROM</span> STUDENT <span class="k">WHERE</span> RollNumber = 2;</pre>
+<div class="warn"><b>WHERE bhool gaye?</b> UPDATE se saari rows badal jayengi, DELETE se saari rows ud jayengi. Hamesha pehle WHERE socho, phir Enter dabao. 😅</div>
+<h3>Before / After — UPDATE ka asar</h3>
+<p>Taleem Shah aur Ali Shah siblings hain, to Taleem ka GUID jodna hai:</p>
+<div class="wrap"><table><tr><th>RollNumber</th><th>SName</th><th>GUID (pehle)</th><th>GUID (baad mein)</th></tr><tr class="hit"><td>3</td><td>Taleem Shah</td><td>NULL</td><td>101010101010</td></tr><tr><td>5</td><td>Ali Shah</td><td>101010101010</td><td>101010101010</td></tr></table></div>
+<p><b>Kai columns ek saath:</b> <code>SET GAddress = '...', GPhone = '9010810547' WHERE GUID = '466444444666';</code> — columns comma se alag, aur WHERE se sirf ek guardian targeted.</p>
+<div class="tip">✅ Safe habit: pehle <code>SELECT * FROM STUDENT WHERE RollNumber = 3;</code> chalao, dekho ke sahi row aa rahi hai, phir wohi WHERE UPDATE/DELETE mein lagao.</div>
+<h3>ALTER vs UPDATE, DELETE vs DROP</h3>
+<div class="grid">
+<div class="story"><b>ALTER</b> = table ka <i>structure</i> badalta hai (column add/remove).<br><b>UPDATE</b> = andar ka <i>data</i> badalta hai.</div>
+<div class="story"><b>DELETE</b> = rows hatata hai, table bacha rehta hai.<br><b>DROP</b> = poora table/database hi khatam.</div>
+</div>
+<details><summary>🔎 UPDATE aur DELETE step by step</summary><ol><li><b>Pehle SELECT:</b> dekho kaun si rows target hongi.</li><li><b>Phir wohi WHERE</b> UPDATE ya DELETE mein lagao.</li><li><b>Dobara SELECT:</b> nateeja verify karo. MySQL "Rows matched / Changed" bhi batata hai.</li></ol><p><b>SET</b> ke baad wo column aur nayi value likhte hain, kayi columns comma se. <b>WHERE</b> batata hai kis row pe asar ho. Primary key se WHERE lagana sab se safe hai, kyunke wo sirf ek row ko pakarti hai.</p><p>Dhyan: jis guardian ko koi student refer kar raha ho, use delete karna foreign key ki wajah se aam taur pe MySQL rok deta hai. Pakka karne ke liye khud try karke dekho.</p></details><h3>📋 Poore chapter ki recap table</h3><div class="wrap"><table><tr><th>Category</th><th>Commands</th><th>Kaam</th></tr><tr><td>DDL (structure)</td><td>CREATE, ALTER, DROP, DESC</td><td>Database/table banana, badalna, mitana, dekhna</td></tr><tr><td>DML (data)</td><td>INSERT, UPDATE, DELETE</td><td>Data daalna, badalna, hatana</td></tr><tr><td>Query</td><td>SELECT (+ WHERE, DISTINCT, ORDER BY, LIKE...)</td><td>Data nikalna</td></tr><tr><td>Rules</td><td>NOT NULL, UNIQUE, DEFAULT, PRIMARY / FOREIGN KEY</td><td>Data ko durust rakhna</td></tr></table></div></div>
+<div class="nav2"><button class="nx" onclick="go(4)">← Pichla</button><button class="nx" onclick="go(6)">Quiz time 🎯</button></div>
+</section>
+
+<!-- 7 -->
+<section id="s6">
+<div class="card"><h2>7️⃣ Quiz — Apni slope check karo 📈</h2>
+<div id="quiz"></div>
+<h3 id="score"></h3></div>
+<div class="nav2"><button class="nx" onclick="go(5)">← Pichla</button><span></span></div>
+</section>
 </main>
-<footer class="site-footer"><div class="wrap fg">
-<div><h4>MforMathodology</h4><p>Intuition before formalism, stories before definitions.</p>
-<p class="small">Educational material. Check the prescribed textbook and any examples with your instructor. The ChaiCode Labs characters and numbers in the GE-192 stories are fictional.</p></div>
-<div><h4>Courses</h4><ul><li><a href="ge192/index.html">GE-192 Organizational Management</a></li><li><a href="arch8086/index.html">ARCH8086 Assembly Studio</a></li><li><a href="pakstudies/index.html">Pakistan Studies</a></li><li><a href="dbsql/index.html">Database &amp; SQL</a></li></ul></div>
-<div><h4>Quick links</h4><ul><li><a href="#courses">Browse courses</a></li><li><a href="#about">About</a></li></ul></div>
-</div></footer>
-<script src="assets/site.js"></script>
+<footer>🤖 Ye site <b>AI-generated</b> hai, banai gayi <b>RABBIA ABID KHAN</b> ke liye • Content: <b>MforMathodology</b> (Kahani Suno) <br>Source: NCERT Informatics Practices Class XI, Ch 8 (Reprint 2026-27). Exam se pehle apni kitab se bhi verify zaroor karo.</footer>
+
 <script>
-(function () {
-  /* subject filter */
-  var btns = document.querySelectorAll('.filters button'), cards = document.querySelectorAll('#courseList .course');
-  btns.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var f = b.getAttribute('data-f');
-      btns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      cards.forEach(function (c) { var s = c.getAttribute('data-subject'); c.hidden = !(f === 'all' || s === f); });
-    });
-  });
-  /* GE-192 progress, read from this device (same storage the course uses) */
-  try {
-    var o = JSON.parse(localStorage.getItem('mfm.ge192.v1') || 'null');
-    if (o && o.v === 1 && o.ch) {
-      var tot = 0, started = false;
-      for (var i = 1; i <= 8; i++) { var c = o.ch[i]; if (c) { if (c.visited) started = true; tot += Math.round((c.visited ? 10 : 0) + (c.best || 0) * 0.9); } }
-      var pct = Math.round(tot / 8);
-      if (started) {
-        document.getElementById('geBar').style.width = pct + '%';
-        document.getElementById('geTxt').textContent = pct + '% of the course';
-        document.getElementById('geCta').textContent = 'Continue →';
-      }
-    }
-  } catch (e) { /* storage blocked: show the default state */ }
-  try {
-    var q = JSON.parse(localStorage.getItem('mfm.pak.v1') || 'null'), c2 = q && q.v === 1 && q.ch && q.ch[2];
-    if (c2 && c2.visited) {
-      var pp = Math.round(10 + (c2.best || 0) * 0.9);
-      document.getElementById('pkBar').style.width = pp + '%';
-      document.getElementById('pkTxt').textContent = pp + '% of Chapter 2';
-      document.getElementById('pkCta').textContent = 'Continue →';
-    }
-  } catch (e) { /* ignore */ }
-  try {
-    var d = JSON.parse(localStorage.getItem('mfm.sql.v1') || 'null');
-    if (d && d.v === 1 && d.seen && d.seen.length > 1) {
-      var dp = Math.min(100, Math.round(d.seen.length / 7 * 100));
-      document.getElementById('dbBar').style.width = dp + '%';
-      document.getElementById('dbTxt').textContent = dp + '% of the course';
-      document.getElementById('dbCta').textContent = 'Continue →';
-    }
-  } catch (e) { /* ignore */ }
-})();
+const names=["Database","Types","DDL","INSERT","SELECT","UPDATE","Quiz"];
+let seen=new Set([0]);try{const o=JSON.parse(localStorage.getItem("mfm.sql.v1")||"null");if(o&&o.v===1&&Array.isArray(o.seen))o.seen.forEach(n=>{if(n>=0&&n<7)seen.add(n)})}catch(e){}
+const st=document.getElementById("steps");
+names.forEach((n,i)=>{const b=document.createElement("button");b.textContent=(i+1)+". "+n;b.onclick=()=>go(i);st.appendChild(b)});
+function go(i){document.querySelectorAll("section").forEach((s,j)=>s.classList.toggle("on",i==j));seen.add(i);try{localStorage.setItem("mfm.sql.v1",JSON.stringify({v:1,seen:[...seen]}))}catch(e){}
+[...st.children].forEach((b,j)=>{b.className=(j==i?"on ":"")+(seen.has(j)?"done":"")});
+document.getElementById("pb").style.width=(seen.size/7*100)+"%";scrollTo({top:0,behavior:"smooth"});}
+go(0);
+document.querySelectorAll(".flip").forEach(f=>f.onclick=()=>f.classList.toggle("f"));
+
+const C={"NOT NULL":"Is column mein khali (NULL) value allowed nahi. Jaise SName.","UNIQUE":"Saari values alag alag hon. Jaise GPhone (do guardians ka same phone nahi).","DEFAULT":"Agar value na do to ye automatic bhar jayegi.","PRIMARY KEY":"NOT NULL + UNIQUE = Primary Key! Har row ki apni pehchaan.","FOREIGN KEY":"Dusre table ki primary key ko point karta hai. Jaise STUDENT.GUID."};
+const cp=document.getElementById("cons");
+Object.keys(C).forEach(k=>{const b=document.createElement("button");b.textContent=k;b.onclick=()=>{[...cp.children].forEach(x=>x.classList.remove("on"));b.classList.add("on");document.getElementById("conx").textContent=k+" → "+C[k]};cp.appendChild(b)});
+
+const E=[[101,"Aaliya",10000,234,"D02"],[102,"Kritika",60000,123,"D01"],[103,"Shabbir",45000,566,"D01"],[104,"Gurpreet",19000,565,"D04"],[105,"Joseph",34000,875,"D03"],[106,"Sanya",48000,695,"D02"],[107,"Vergese",15000,null,"D01"],[108,"Nachaobi",29000,null,"D05"],[109,"Daribha",42000,null,"D04"],[110,"Tanya",50000,467,"D05"]];
+const Q=[
+["AND","WHERE Salary > 5000 AND DeptId = 'D04'",r=>r[2]>5000&&r[4]=="D04","Dono conditions saath true honi chahiye. Sirf D04 wale."],
+["BETWEEN","WHERE Salary BETWEEN 20000 AND 50000",r=>r[2]>=20000&&r[2]<=50000,"20000 aur 50000 dono shamil (inclusive)."],
+["IN","WHERE DeptId IN ('D01','D02','D04')",r=>["D01","D02","D04"].includes(r[4]),"List mein se koi bhi ek match ho to row aa jati hai."],
+["NOT IN","WHERE DeptId NOT IN ('D01','D02')",r=>!["D01","D02"].includes(r[4]),"IN ka ulta."],
+["IS NULL","WHERE Bonus IS NULL",r=>r[3]===null,"Jin ko bonus mila hi nahi (NULL ≠ 0)."],
+["LIKE 'K%'","WHERE Ename LIKE 'K%'",r=>/^k/i.test(r[1]),"K se shuru hone wale naam. % = kuch bhi, kitna bhi."],
+["LIKE '_ANYA'","WHERE Ename LIKE '_ANYA'",r=>/^.anya$/i.test(r[1]),"Pehla character kuch bhi, phir ANYA. Case matter nahi karta, to Sanya aur Tanya dono!"],
+["ORDER BY DESC","ORDER BY Salary DESC",r=>true,"Sab rows, salary bari se chhoti. (ASC default hai.)"]];
+const qp=document.getElementById("qp"),tb=document.getElementById("emp");
+function draw(f,sort){let d=E.slice();if(sort)d.sort((a,b)=>b[2]-a[2]);
+tb.innerHTML="<tr><th>EmpNo</th><th>Ename</th><th>Salary</th><th>Bonus</th><th>DeptId</th></tr>"+d.map(r=>"<tr class='"+(f?(f(r)?"hit":"miss"):"")+"'>"+r.map(v=>"<td>"+(v===null?"NULL":v)+"</td>").join("")+"</tr>").join("")}
+draw();
+Q.forEach((q,i)=>{const b=document.createElement("button");b.textContent=q[0];b.onclick=()=>{[...qp.children].forEach(x=>x.classList.remove("on"));b.classList.add("on");
+document.getElementById("qsql").innerHTML="<span class='k'>SELECT</span> * <span class='k'>FROM</span> EMPLOYEE<br>"+q[1]+";";
+draw(q[2],q[0]=="ORDER BY DESC");const n=E.filter(q[2]).length;document.getElementById("qinfo").textContent=(q[0]=="ORDER BY DESC"?"10 rows, sorted. ":n+" row(s) match. ")+q[3]};qp.appendChild(b)});
+
+const QZ=[
+["CREATE TABLE student (name CHAR(30), student_id INT, gender CHAR(1), PRIMARY KEY (student_id)); — is table ki degree kya hai?",["30","1","3","4"],2,"Degree = columns ki ginti = 3 (name, student_id, gender)."],
+["Bonus khali (NULL) wale employees kaise nikaloge?",["WHERE Bonus = NULL","WHERE Bonus IS NULL","WHERE Bonus = 0","WHERE Bonus = ' '"],1,"NULL ko sirf IS NULL se check karte hain. NULL zero nahi hota."],
+["Ename LIKE '_a%' kin naamon ko match karega?",["Jin ka pehla letter a ho","Jin ka aakhri letter a ho","Jin ka doosra letter a ho","Jin mein a kahin nahi"],2,"_ = ek character, phir 'a', phir % = baqi kuch bhi. Jaise Sanya, Tanya."],
+["UPDATE ke saath WHERE na likha to?",["Error aayega","Sirf pehli row badlegi","Table ki saari rows badal jayengi","Kuch nahi hoga"],2,"WHERE condition rows ko filter karti hai. Uske bina har row affect hoti hai!"],
+["Salary BETWEEN 20000 AND 50000 mein 50000 shamil hai?",["Haan, dono ends inclusive","Nahi","Sirf 20000","Depends on MySQL"],0,"BETWEEN inclusive hota hai, jaise Tanya (50000) result mein aati hai."],
+["Aaliya ka naam 'AALIYA' likh kar query chalayi (WHERE Ename = 'AALIYA'). Kya hoga?",["Error aayega","Default setup mein wohi row aayegi (case-insensitive comparison)","Koi row nahi aayegi","Table delete ho jayega"],1,"SQL keywords case-insensitive hain. Text values ka comparison MySQL ki collation pe depend karta hai: aam default (_ci) mein 'Aaliya' = 'AALIYA' hota hai, lekin case-sensitive collation mein nahi. Table/database names Linux pe case-sensitive hote hain."],
+["'city' ko CHAR(10) mein store karne par kitni spaces right pe bharti hain?",["0","4","6","10"],2,"10 − 4 = 6 spaces. CHAR fixed length hota hai."],
+["Foreign key kis cheez ko refer karti hai?",["Dusre table ki primary key ko","Usi table ke kisi bhi column ko","Sirf NULL values ko","Index ke naam ko"],0,"Referenced attribute referenced table ki primary key ka hissa hona chahiye."],
+["Database se data nikalne wali query kaun se statement se likhi jati hai?", ["INSERT", "SELECT", "UPDATE", "DELETE"], 1, "SELECT ko query statement kehte hain. INSERT, UPDATE, DELETE data badalte hain, nikalte nahi."],
+["SELECT * FROM STUDENT; kya dikhata hai?", ["Sirf primary key", "Sirf pehli row", "Saare columns aur saari rows", "Table ka structure"], 2, "* ka matlab saare columns. WHERE nahi hai to saari rows. Structure dekhne ke liye DESC use hota hai."],
+["SELECT DISTINCT DeptId FROM EMPLOYEE; kitni rows dega?", ["10", "5", "3", "1"], 1, "10 employees hain lekin departments sirf D01 se D05, yani 5 alag values."],
+["SELECT Ename, Salary*12 AS 'Annual Salary' FROM EMPLOYEE; mein 'Annual Salary' kya hai?", ["Table ka naya column", "Sirf output ka label", "Primary key", "Ek constraint"], 1, "Alias sirf result mein dikhta hai. Asli table mein koi naya column nahi banta."],
+["SELECT ke saath kaun sa part hamesha likhna padta hai (table ka naam batane ke liye)?", ["WHERE", "ORDER BY", "FROM", "DISTINCT"], 2, "FROM batata hai data kaun se table se aana hai. WHERE aur ORDER BY optional hain."],
+["SELECT Ename FROM EMPLOYEE WHERE Salary BETWEEN 20000 AND 50000; kitne naam dega?", ["4", "5", "6", "10"], 2, "Shabbir, Joseph, Sanya, Nachaobi, Daribha, Tanya: 6 naam. BETWEEN mein 20000 aur 50000 dono shamil hain."],
+["SELECT EmpNo FROM EMPLOYEE ORDER BY Salary DESC; ki pehli row kaun si hogi?", ["101", "102", "110", "107"], 1, "Sab se zyada salary Kritika (60000) ki hai, uska EmpNo 102 hai."],
+["Jin employees ko bonus nahi mila (NULL) unhein nikalne ki sahi query kaun si hai?", ["SELECT * FROM EMPLOYEE WHERE Bonus = 0;", "SELECT * FROM EMPLOYEE WHERE Bonus = NULL;", "SELECT * FROM EMPLOYEE WHERE Bonus IS NULL;", "SELECT * FROM EMPLOYEE WHERE Bonus = ' ';"], 2, "NULL ko = se check nahi karte, hamesha IS NULL. NULL aur 0 alag cheezen hain."]];
+let sc=0,ans=0;const qz=document.getElementById("quiz");
+QZ.forEach((q,i)=>{const d=document.createElement("div");d.className="q";d.innerHTML="<b>"+(i+1)+". "+q[0]+"</b>";
+q[1].forEach((o,j)=>{const b=document.createElement("button");b.textContent=o;b.onclick=()=>{if(d.dataset.d)return;d.dataset.d=1;ans++;
+if(j==q[2]){b.classList.add("ok");sc++}else{b.classList.add("no");d.children[q[2]+1].classList.add("ok")}
+d.querySelector(".exp").style.display="block";
+if(ans==QZ.length){const p=sc/QZ.length;document.getElementById("score").textContent="Score: "+sc+"/"+QZ.length+(p==1?" 🔥 Sab sahi! Aap to exponential growth pe ho!":p>=.6?" 👍 Achha! Ek baar steps dobara dekho.":" 💪 Koi baat nahi, slope positive hai. Steps dobara try karo!")}};d.appendChild(b)});
+const e=document.createElement("div");e.className="exp";e.textContent="💡 "+q[3];d.appendChild(e);qz.appendChild(d)});
 </script>
 </body>
 </html>
